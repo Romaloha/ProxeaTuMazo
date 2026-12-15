@@ -114,6 +114,14 @@ input[type="number"], input[type="file"] {
   font-size: 14px;
 }
 .reverso-preview { width: 90px; border-radius: 5px; align-self: end; }
+.reverso-galeria { margin: 4px 0 12px; }
+.rev-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+.rev-item { background: none; border: 2px solid transparent; border-radius: 8px; padding: 3px; cursor: pointer; }
+.rev-item img { width: 100%; aspect-ratio: 63 / 88; object-fit: cover; border-radius: 5px; display: block; }
+.rev-item.sel { border-color: var(--accent); }
+.rev-item:hover { border-color: var(--line); }
+#marcoArteLbl { display: flex; gap: 8px; align-items: center; margin: 0 0 12px; font-size: 14px; }
+#revCredito a { color: var(--muted); }
 button.secundario {
   background: transparent;
   color: var(--accent);

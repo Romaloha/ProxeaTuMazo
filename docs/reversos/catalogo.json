@@ -1,0 +1,114 @@
+[
+  {
+    "id": "mucha-zodiaco",
+    "titulo": "Zodiaco",
+    "autor": "Alfons Mucha",
+    "anio": "1896",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_-_Zodiac,_1869.jpg"
+  },
+  {
+    "id": "mucha-la-plume",
+    "titulo": "La Plume",
+    "autor": "Alfons Mucha",
+    "anio": "1896",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_La_Plume,_1896-97.jpg"
+  },
+  {
+    "id": "mucha-primavera",
+    "titulo": "Las estaciones: primavera",
+    "autor": "Alfons Mucha",
+    "anio": "1896",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_The_Seasons_-_Spring_(1896).jpg"
+  },
+  {
+    "id": "mucha-otono",
+    "titulo": "Las estaciones: otoño",
+    "autor": "Alfons Mucha",
+    "anio": "1896",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_The_Seasons_-_Autumn_(1896).jpg"
+  },
+  {
+    "id": "haeckel-medusas",
+    "titulo": "Discomedusae",
+    "autor": "Ernst Haeckel",
+    "anio": "1904",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Haeckel_Discomedusae_8.jpg"
+  },
+  {
+    "id": "haeckel-anemonas",
+    "titulo": "Actiniae",
+    "autor": "Ernst Haeckel",
+    "anio": "1904",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Haeckel_Actiniae.jpg"
+  },
+  {
+    "id": "haeckel-sifonoforos",
+    "titulo": "Stephoidea",
+    "autor": "Ernst Haeckel",
+    "anio": "1904",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Haeckel_Stephoidea_edit.jpg"
+  },
+  {
+    "id": "haeckel-murcielagos",
+    "titulo": "Chiroptera",
+    "autor": "Ernst Haeckel",
+    "anio": "1904",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Haeckel_Chiroptera.jpg"
+  },
+  {
+    "id": "bauer-troll",
+    "titulo": "Troll al acecho",
+    "autor": "John Bauer",
+    "anio": "1915",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:John_Bauer_-_Troll_p%C3%A5_lur_(Troll_hiding_behind_cliffs).jpg"
+  },
+  {
+    "id": "bauer-tuvstarr",
+    "titulo": "La princesa Tuvstarr",
+    "autor": "John Bauer",
+    "anio": "1913",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:John_Bauer_-_Princess_Tuvstarr_gazing_down_into_the_dark_waters_of_the_forest_tarn._-_Google_Art_Project.jpg"
+  },
+  {
+    "id": "hokusai-ola",
+    "titulo": "La gran ola de Kanagawa",
+    "autor": "Katsushika Hokusai",
+    "anio": "1831",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Great_Wave_Hokusai_BM_1906.1220.0.533_n02.jpg"
+  },
+  {
+    "id": "bierstadt-montanas",
+    "titulo": "Las Montañas Rocosas",
+    "autor": "Albert Bierstadt",
+    "anio": "1863",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Albert_Bierstadt_-_Rocky_Mountains,_%22Lander%27s_Peak%22_-_1895.698_-_Fogg_Museum.jpg"
+  },
+  {
+    "id": "martin-ira",
+    "titulo": "El gran día de su ira",
+    "autor": "John Martin",
+    "anio": "1853",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:John_Martin_-_The_Great_Day_of_His_Wrath_-_Google_Art_Project.jpg"
+  },
+  {
+    "id": "martin-pandemonium",
+    "titulo": "Pandemónium",
+    "autor": "John Martin",
+    "anio": "1841",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:John_Martin_Le_Pandemonium_Louvre.JPG"
+  }
+]

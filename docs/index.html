@@ -50,7 +50,9 @@
       <label>Reverso de las cartas
         <select id="optReverso">
           <option value="marco">Negro con marco dorado</option>
+          <option value="proxy">«Proxy · Not for sale» (marco dorado con texto)</option>
           <option value="negro">Negro liso</option>
+          <option value="galeria">Arte clásico en dominio público…</option>
           <option value="imagen">Mi propia imagen…</option>
           <option value="ninguno">Sin reversos (solo frentes)</option>
         </select>
@@ -85,6 +87,12 @@
         </select>
       </label>
     </div>
+    <div id="reversoGaleria" class="reverso-galeria" hidden>
+      <p class="nota">Obras de arte en dominio público (Mucha, Haeckel, John Bauer, Hokusai…). Elige una para el reverso de todas las cartas.</p>
+      <div id="revRejilla" class="rev-rejilla"></div>
+      <p class="nota" id="revCredito"></p>
+    </div>
+    <label class="check" id="marcoArteLbl" hidden><input type="checkbox" id="optMarcoArte" checked> Poner encima un borde negro con marco dorado, para que parezca un reverso de carta</label>
     <div class="opciones" id="reversoPropio" hidden>
       <label>Imagen del reverso (JPG o PNG, vertical; se recorta a 63 × 88 mm)
         <input type="file" id="optReversoImg" accept="image/png,image/jpeg,image/webp">

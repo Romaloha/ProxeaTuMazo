@@ -6,15 +6,15 @@
     "semantic_hash": ""
   },
   "docs/app.js": {
-    "mtime": 1797347126.343852,
-    "seen": 1797347202.7893946,
-    "ast_hash": "4d632b64146315b5c42ea94e835cd355",
+    "mtime": 1797347786.6059844,
+    "seen": 1797347852.04975,
+    "ast_hash": "87877eaa05c3a4ba31920ad0b75d0561",
     "semantic_hash": ""
   },
   "docs/style.css": {
-    "mtime": 1797347080.594465,
-    "seen": 1797347202.789397,
-    "ast_hash": "478907dc36db54f9c22c5a15a9cba3a2",
+    "mtime": 1797347695.1360445,
+    "seen": 1797347852.0497525,
+    "ast_hash": "3fe777c2b1bec24919926389423a9df6",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -24,15 +24,15 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797347233.3659034,
-    "seen": 1797347239.134787,
-    "ast_hash": "c29b4a20f98079e94b0952a1e02fa715",
+    "mtime": 1797347849.8801694,
+    "seen": 1797347852.049755,
+    "ast_hash": "72d6b45e4690b4eeca87dde1235b09c7",
     "semantic_hash": ""
   },
   "docs/index.html": {
-    "mtime": 1797346957.0418198,
-    "seen": 1797347202.7894,
-    "ast_hash": "4da3c075ed8da518dfe48131c5043de4",
+    "mtime": 1797347786.4073646,
+    "seen": 1797347852.049756,
+    "ast_hash": "80ff5485f4411d0b4c6425c23e89acdf",
     "semantic_hash": ""
   },
   "ejemplos/01_frodo_sam.txt": {
@@ -45,6 +45,186 @@
     "mtime": 1797344394.790564,
     "seen": 1797347202.7894018,
     "ast_hash": "9ade59bff0f35c6a8b2f904b1fcdff1d",
+    "semantic_hash": ""
+  },
+  "cli/descargar_reversos.py": {
+    "mtime": 1797347680.2694552,
+    "seen": 1797347852.0497415,
+    "ast_hash": "4744008248ae5434d8e64d0f89bb3921",
+    "semantic_hash": ""
+  },
+  "docs/reversos/catalogo.json": {
+    "mtime": 1797347773.7209184,
+    "seen": 1797347852.0497513,
+    "ast_hash": "4deeacf1a9d5bd54f60d9dee5745a2f5",
+    "semantic_hash": ""
+  },
+  "docs/reversos/bauer-troll.jpg": {
+    "mtime": 1797347736.5083296,
+    "seen": 1797347852.0497591,
+    "ast_hash": "f5367737f747463bbba38116f24ed58a",
+    "semantic_hash": ""
+  },
+  "docs/reversos/bauer-troll_mini.jpg": {
+    "mtime": 1797347736.5267415,
+    "seen": 1797347852.0497603,
+    "ast_hash": "f21313794bf0478d21a92cc1094eb5b2",
+    "semantic_hash": ""
+  },
+  "docs/reversos/bauer-tuvstarr.jpg": {
+    "mtime": 1797347742.8254483,
+    "seen": 1797347852.049761,
+    "ast_hash": "9b08f8b961bcbed316404b6d5d67eda4",
+    "semantic_hash": ""
+  },
+  "docs/reversos/bauer-tuvstarr_mini.jpg": {
+    "mtime": 1797347742.842234,
+    "seen": 1797347852.049762,
+    "ast_hash": "b6851fb239ed5c73700bdf0bb4502f69",
+    "semantic_hash": ""
+  },
+  "docs/reversos/bierstadt-montanas.jpg": {
+    "mtime": 1797347756.6214306,
+    "seen": 1797347852.0497627,
+    "ast_hash": "295c08bc835dfe500d8391b9f67e0291",
+    "semantic_hash": ""
+  },
+  "docs/reversos/bierstadt-montanas_mini.jpg": {
+    "mtime": 1797347756.6433232,
+    "seen": 1797347852.0497634,
+    "ast_hash": "8528352e11377006a433b82b843406fc",
+    "semantic_hash": ""
+  },
+  "docs/reversos/haeckel-anemonas.jpg": {
+    "mtime": 1797347716.0717235,
+    "seen": 1797347852.0497642,
+    "ast_hash": "14076a25a7b548c1ab386efb4051e5d3",
+    "semantic_hash": ""
+  },
+  "docs/reversos/haeckel-anemonas_mini.jpg": {
+    "mtime": 1797347716.1129944,
+    "seen": 1797347852.049765,
+    "ast_hash": "49aa8ed0bf96bb9a1cd84396929ab529",
+    "semantic_hash": ""
+  },
+  "docs/reversos/haeckel-medusas.jpg": {
+    "mtime": 1797347709.695847,
+    "seen": 1797347852.0497658,
+    "ast_hash": "260dbd96d6811dd75b2e61c8f484c88b",
+    "semantic_hash": ""
+  },
+  "docs/reversos/haeckel-medusas_mini.jpg": {
+    "mtime": 1797347709.7219062,
+    "seen": 1797347852.0497665,
+    "ast_hash": "a95cc91380f3a9c1abe948c27f54f09d",
+    "semantic_hash": ""
+  },
+  "docs/reversos/haeckel-murcielagos.jpg": {
+    "mtime": 1797347729.4942212,
+    "seen": 1797347852.0497675,
+    "ast_hash": "7637b97be53944d853c0400d56e56bdc",
+    "semantic_hash": ""
+  },
+  "docs/reversos/haeckel-murcielagos_mini.jpg": {
+    "mtime": 1797347729.5180223,
+    "seen": 1797347852.0497682,
+    "ast_hash": "c536f53a8328ea11e22855bff93fdd21",
+    "semantic_hash": ""
+  },
+  "docs/reversos/haeckel-sifonoforos.jpg": {
+    "mtime": 1797347722.4304638,
+    "seen": 1797347852.0497692,
+    "ast_hash": "74cccf4b8a7d531bd2c8dd69d364ecd4",
+    "semantic_hash": ""
+  },
+  "docs/reversos/haeckel-sifonoforos_mini.jpg": {
+    "mtime": 1797347722.4585981,
+    "seen": 1797347852.0497699,
+    "ast_hash": "cbba6da9e3bebab6cb01cbd9964cc128",
+    "semantic_hash": ""
+  },
+  "docs/reversos/hokusai-ola.jpg": {
+    "mtime": 1797347749.7556283,
+    "seen": 1797347852.0497706,
+    "ast_hash": "f656d9447be2a2a522c158db3e707302",
+    "semantic_hash": ""
+  },
+  "docs/reversos/hokusai-ola_mini.jpg": {
+    "mtime": 1797347749.7762015,
+    "seen": 1797347852.0497713,
+    "ast_hash": "605297d9bfa48c6a601da8c036929d77",
+    "semantic_hash": ""
+  },
+  "docs/reversos/martin-ira.jpg": {
+    "mtime": 1797347763.0058346,
+    "seen": 1797347852.0497723,
+    "ast_hash": "1333758d6798eb5f242d121d6acb73b2",
+    "semantic_hash": ""
+  },
+  "docs/reversos/martin-ira_mini.jpg": {
+    "mtime": 1797347763.0203881,
+    "seen": 1797347852.0497727,
+    "ast_hash": "fd139604023b617d7ed29241ac225bbc",
+    "semantic_hash": ""
+  },
+  "docs/reversos/martin-pandemonium.jpg": {
+    "mtime": 1797347769.7037723,
+    "seen": 1797347852.0497735,
+    "ast_hash": "4f9bbab7742f3ea1a91a869e86237b4a",
+    "semantic_hash": ""
+  },
+  "docs/reversos/martin-pandemonium_mini.jpg": {
+    "mtime": 1797347769.7191906,
+    "seen": 1797347852.0497744,
+    "ast_hash": "103567a6985299785be0d665f652bb69",
+    "semantic_hash": ""
+  },
+  "docs/reversos/mucha-la-plume.jpg": {
+    "mtime": 1797347690.2220428,
+    "seen": 1797347852.0497751,
+    "ast_hash": "5ffcad8ad18cb6f9549f6e94dd41b2be",
+    "semantic_hash": ""
+  },
+  "docs/reversos/mucha-la-plume_mini.jpg": {
+    "mtime": 1797347690.2475674,
+    "seen": 1797347852.0497758,
+    "ast_hash": "5c8e7e547b107cafb1c268a4a52033f1",
+    "semantic_hash": ""
+  },
+  "docs/reversos/mucha-otono.jpg": {
+    "mtime": 1797347703.3202136,
+    "seen": 1797347852.0497766,
+    "ast_hash": "6d88fe03b4393c6ff4c52064602421c1",
+    "semantic_hash": ""
+  },
+  "docs/reversos/mucha-otono_mini.jpg": {
+    "mtime": 1797347703.3323238,
+    "seen": 1797347852.0497777,
+    "ast_hash": "c10f36c224b7559288ec288d081d878a",
+    "semantic_hash": ""
+  },
+  "docs/reversos/mucha-primavera.jpg": {
+    "mtime": 1797347696.8560507,
+    "seen": 1797347852.0497785,
+    "ast_hash": "4f1bc8735b2efc87c2b86741cef1079f",
+    "semantic_hash": ""
+  },
+  "docs/reversos/mucha-primavera_mini.jpg": {
+    "mtime": 1797347696.8677964,
+    "seen": 1797347852.0497792,
+    "ast_hash": "d1460a125a229881f16028c8170f4c50",
+    "semantic_hash": ""
+  },
+  "docs/reversos/mucha-zodiaco.jpg": {
+    "mtime": 1797347683.2932892,
+    "seen": 1797347852.04978,
+    "ast_hash": "17970a728bf4e686c29d96d4e498cab2",
+    "semantic_hash": ""
+  },
+  "docs/reversos/mucha-zodiaco_mini.jpg": {
+    "mtime": 1797347683.3175411,
+    "seen": 1797347852.0497808,
+    "ast_hash": "6caf29e9ae63f5a7bcc690d339c7b21b",
     "semantic_hash": ""
   }
 }

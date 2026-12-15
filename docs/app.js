@@ -525,6 +525,67 @@ function cargarReversoPropio(file) {
   im.src = url;
 }
 
+/* ---------------- reversos de arte en dominio público ---------------- */
+let CATALOGO = null;
+let REVERSO_ARTE = null;     // entrada del catálogo elegida
+
+async function cargarCatalogo() {
+  if (CATALOGO) return;
+  try {
+    CATALOGO = await (await fetch('reversos/catalogo.json')).json();
+  } catch (err) {
+    CATALOGO = [];
+    $('revCredito').textContent = 'No se pudo cargar la galería de reversos.';
+    return;
+  }
+  const rej = $('revRejilla');
+  rej.innerHTML = '';
+  for (const obra of CATALOGO) {
+    const b = document.createElement('button');
+    b.className = 'rev-item';
+    b.title = `${obra.titulo} · ${obra.autor} (${obra.anio})`;
+    const img = document.createElement('img');
+    img.src = `reversos/${obra.id}_mini.jpg`; img.alt = obra.titulo; img.loading = 'lazy';
+    b.appendChild(img);
+    b.addEventListener('click', () => elegirArte(obra));
+    rej.appendChild(b);
+  }
+  if (CATALOGO.length && !REVERSO_ARTE) elegirArte(CATALOGO[0]);
+}
+
+function elegirArte(obra) {
+  REVERSO_ARTE = obra;
+  [...$('revRejilla').children].forEach((b, i) => b.classList.toggle('sel', CATALOGO[i] === obra));
+  const c = $('revCredito');
+  c.textContent = `«${obra.titulo}», ${obra.autor} (${obra.anio}). ${obra.licencia}. Fuente: `;
+  const a = document.createElement('a');
+  a.href = obra.fuente; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Wikimedia Commons';
+  c.appendChild(a);
+}
+
+// Borde negro de 3 mm (más el sangrado) y marco dorado encima de un reverso de imagen.
+function dibujarMarcoArte(page, m, col, row) {
+  const { rgb } = PDFLib;
+  const { x, y } = hueco(m, col, row);
+  const b = m.bleed, borde = 3, negro = rgb(0, 0, 0);
+  const bandas = [
+    [x - b, y - b, CARD_W + 2 * b, borde + b],                 // arriba
+    [x - b, y + CARD_H - borde, CARD_W + 2 * b, borde + b],    // abajo
+    [x - b, y + borde, borde + b, CARD_H - 2 * borde],         // izquierda
+    [x + CARD_W - borde, y + borde, borde + b, CARD_H - 2 * borde], // derecha
+  ];
+  for (const [bx, by, bw, bh] of bandas) page.drawRectangle({ ...rectPdf(bx, by, bw, bh), color: negro });
+  const oro = rgb(0.72, 0.6, 0.36);
+  const ins = 3.8;
+  page.drawSvgPath(rectRedondo(mm(CARD_W - 2 * ins), mm(CARD_H - 2 * ins), mm(2.5)), {
+    x: mm(x + ins), y: mm(PAGE_H - y - ins), borderColor: oro, borderWidth: 1.1,
+  });
+  const ins2 = 5;
+  page.drawSvgPath(rectRedondo(mm(CARD_W - 2 * ins2), mm(CARD_H - 2 * ins2), mm(1.8)), {
+    x: mm(x + ins2), y: mm(PAGE_H - y - ins2), borderColor: oro, borderWidth: 0.35,
+  });
+}
+
 /* ---------------- PDF ---------------- */
 function cargarImagen(url) {
   return new Promise((res, rej) => {
@@ -601,11 +662,21 @@ function rectRedondo(w, h, r) {
   return `M ${r} 0 H ${w - r} A ${r} ${r} 0 0 1 ${w} ${r} V ${h - r} A ${r} ${r} 0 0 1 ${w - r} ${h} H ${r} A ${r} ${r} 0 0 1 0 ${h - r} V ${r} A ${r} ${r} 0 0 1 ${r} 0 Z`;
 }
 
-function dibujarReverso(page, m, col, row, estilo) {
+// Texto centrado en (cx, cy) en mm de la carta; girar = cabeza abajo (volteo por el borde corto).
+function textoCentrado(page, texto, cx, cy, size, fuente, color, girar) {
+  const { degrees } = PDFLib;
+  const w = fuente.widthOfTextAtSize(texto, size);
+  const h = size * 0.35;
+  const px = mm(cx), py = mm(PAGE_H - cy);
+  if (girar) page.drawText(texto, { x: px + w / 2, y: py + h, size, font: fuente, color, rotate: degrees(180) });
+  else page.drawText(texto, { x: px - w / 2, y: py - h, size, font: fuente, color });
+}
+
+function dibujarReverso(page, m, col, row, estilo, extra = {}) {
   const { rgb } = PDFLib;
   const { x, y } = hueco(m, col, row);
   page.drawRectangle({ ...rectPdf(x - m.bleed, y - m.bleed, CARD_W + 2 * m.bleed, CARD_H + 2 * m.bleed), color: rgb(0, 0, 0) });
-  if (estilo !== 'marco') return;
+  if (estilo !== 'marco' && estilo !== 'proxy') return;
   const oro = rgb(0.62, 0.53, 0.33);
   const ins = 4, ins2 = 5.5;
   page.drawSvgPath(rectRedondo(mm(CARD_W - 2 * ins), mm(CARD_H - 2 * ins), mm(3)), {
@@ -614,6 +685,16 @@ function dibujarReverso(page, m, col, row, estilo) {
   page.drawSvgPath(rectRedondo(mm(CARD_W - 2 * ins2), mm(CARD_H - 2 * ins2), mm(2.2)), {
     x: mm(x + ins2), y: mm(PAGE_H - y - ins2), borderColor: oro, borderWidth: 0.3,
   });
+  if (estilo === 'proxy') {
+    const cx = x + CARD_W / 2, cy = y + CARD_H / 2, s = extra.girar ? -1 : 1;
+    textoCentrado(page, 'PROXY', cx, cy - 4 * s, 26, extra.fuente, oro, extra.girar);
+    textoCentrado(page, 'PLAYTEST CARD', cx, cy + 5 * s, 7, extra.fuente, oro, extra.girar);
+    textoCentrado(page, 'NOT FOR SALE', cx, cy + 30 * s, 8, extra.fuente, oro, extra.girar);
+    page.drawSvgPath(rectRedondo(mm(30), mm(6), mm(1.2)), {
+      x: mm(cx - 15), y: mm(PAGE_H - (cy + 30 * s - 3)), borderColor: oro, borderWidth: 0.5,
+    });
+    return;
+  }
   for (const [s, bw] of [[9, 0.9], [6, 0.4]]) {
     const S = mm(s), cx = mm(CARD_W / 2), cy = mm(CARD_H / 2);
     page.drawSvgPath(`M ${cx} ${cy - S} L ${cx + S * 0.7} ${cy} L ${cx} ${cy + S} L ${cx - S * 0.7} ${cy} Z`, {
@@ -660,6 +741,8 @@ async function generarPdf() {
   const sheets = hojas(opt);
   if (!sheets.length) { alert('No hay cartas para imprimir.'); return; }
   if (opt.reverso === 'imagen' && !REVERSO_PROPIO) { alert('Elige primero la imagen del reverso.'); return; }
+  if (opt.reverso === 'galeria' && !REVERSO_ARTE) { alert('Elige primero una obra para el reverso.'); return; }
+  const marcoArte = $('optMarcoArte').checked;
   const girar = opt.volteo === 'corto';
   // imágenes a preparar: frentes normales; traseras y reverso propio giradas si toca
   const tareas = new Map();
@@ -669,11 +752,13 @@ async function generarPdf() {
     if (it.back) tareas.set(clave(it.back, girar), [it.back, girar]);
   }
   if (opt.reverso === 'imagen') tareas.set('propio', [REVERSO_PROPIO, girar]);
+  if (opt.reverso === 'galeria') tareas.set('propio', [`reversos/${REVERSO_ARTE.id}.jpg`, girar]);
   $('btnPdf').disabled = true;
   $('descarga').textContent = '';
   try {
     const doc = await PDFDocument.create();
     doc.setTitle('Crea tu proxy');
+    const fuente = await doc.embedFont(PDFLib.StandardFonts.TimesRomanBold);
     const imgs = new Map();
     let n = 0;
     for (const [k, [url, rot]] of tareas) {
@@ -698,8 +783,11 @@ async function generarPdf() {
       sheet.forEach((it, i) => {
         const { col, row } = posReverso(i, opt.volteo);
         if (it.back) dibujar(back, imgs.get(clave(it.back, girar)), col, row);
-        else if (opt.reverso === 'imagen') dibujar(back, imgs.get('propio'), col, row);
-        else if (opt.reverso !== 'ninguno') dibujarReverso(back, m, col, row, opt.reverso);
+        else if (opt.reverso === 'imagen' || opt.reverso === 'galeria') {
+          dibujar(back, imgs.get('propio'), col, row);
+          if (marcoArte) dibujarMarcoArte(back, m, col, row);
+        }
+        else if (opt.reverso !== 'ninguno') dibujarReverso(back, m, col, row, opt.reverso, { fuente, girar });
       });
       if (marcas) marcasCorte(back, m);
     });
@@ -730,7 +818,11 @@ $('optReversoImg').addEventListener('change', ev => cargarReversoPropio(ev.targe
 
 function alCambiarOpciones() {
   $('personal').hidden = $('optPreset').value !== 'personal';
-  $('reversoPropio').hidden = $('optReverso').value !== 'imagen';
+  const rev = $('optReverso').value;
+  $('reversoPropio').hidden = rev !== 'imagen';
+  $('reversoGaleria').hidden = rev !== 'galeria';
+  $('marcoArteLbl').hidden = rev !== 'imagen' && rev !== 'galeria';
+  if (rev === 'galeria') cargarCatalogo();
   pintarNotaCorte();
   if (!$('resultado').hidden) pintarResumen();
 }

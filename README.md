@@ -25,7 +25,7 @@ La web está en `docs/` y funciona entera en el navegador: no necesita servidor 
   - *Imprenta con guillotina*: 2 mm de sangrado, 4 mm entre cartas y marcas cortas en el margen.
   - *Cartas juntas*: sin hueco entre cartas y con líneas de corte que cruzan el margen hasta el borde de la hoja, para cortar con cizalla o tijera (4 cortes a lo ancho y 4 a lo alto).
   - *Personalizado*: tú eliges el sangrado, la separación y el tipo de marcas.
-- **Reverso**: negro con marco dorado, negro liso, **tu propia imagen** (se recorta a 63 × 88 mm) o sin reversos.
+- **Reverso**: negro con marco dorado; «Proxy · Not for sale» (diseño propio que deja claro que es un proxy); negro liso; **arte clásico en dominio público** (14 obras de Mucha, Haeckel, John Bauer, Hokusai, Bierstadt y John Martin, con borde y marco dorado opcionales); **tu propia imagen** (se recorta a 63 × 88 mm y no sale de tu navegador); o sin reversos. No se ofrece el reverso oficial de Magic ni imitaciones de él.
 - **Cartas de doble cara** (transformables y MDFC): la trasera en el reverso de la misma carta, como la original; como carta aparte; o solo la delantera. Se detectan con los datos de Scryfall: una carta es de doble cara cuando su `layout` es `transform`, `modal_dfc`… y cada cara (`card_faces`) trae su propia imagen.
 - **Volteo**: por el borde largo (lo normal) o por el corto. Los reversos se colocan en espejo para que cada uno caiga detrás de su carta.
 
@@ -106,4 +106,6 @@ Las imágenes descargadas se guardan en `cli/cache/`, que git no sube.
 
 ## Créditos
 
-Datos e imágenes: [Scryfall API](https://scryfall.com/docs/api). PDF en el navegador: [pdf-lib](https://pdf-lib.js.org). Magic: The Gathering es una marca de Wizards of the Coast; este proyecto no está afiliado a Wizards.
+Reversos de arte: obras en dominio público descargadas de [Wikimedia Commons](https://commons.wikimedia.org). Cada una, con su autor, año y enlace a la fuente, está en `docs/reversos/catalogo.json` y se muestra en la web al elegirla. Para añadir más, edita la lista `OBRAS` de `cli/descargar_reversos.py` (el script comprueba la licencia de cada archivo antes de descargarlo) y ejecuta `py cli/descargar_reversos.py`.
+
+Datos e imágenes de cartas: [Scryfall API](https://scryfall.com/docs/api). PDF en el navegador: [pdf-lib](https://pdf-lib.js.org). Magic: The Gathering es una marca de Wizards of the Coast; este proyecto no está afiliado a Wizards.
