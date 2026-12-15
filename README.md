@@ -6,7 +6,9 @@ Solo es para proxies de uso personal en partidas caseras, no para venderlos ni u
 
 ## Usar la web
 
-La web está en `web/` y funciona entera en el navegador: no necesita servidor ni base de datos.
+**Úsala online: https://romaloha.github.io/ProxeaTuMazo/**
+
+La web está en `docs/` y funciona entera en el navegador: no necesita servidor ni base de datos.
 
 1. Pega la lista. Entiende estos formatos:
    - `1 Sol Ring`, `1x Sol Ring`, `Sol Ring`, `1 El Anillo Único`
@@ -19,14 +21,14 @@ La web está en `web/` y funciona entera en el navegador: no necesita servidor n
 ### Probarla en tu ordenador
 
 ```powershell
-py -m http.server 8000 --directory web
+py -m http.server 8000 --directory docs
 ```
 
 Después abre http://localhost:8000
 
 ### Publicarla con GitHub Pages
 
-Sube el repositorio a GitHub y, en *Settings → Pages*, elige la rama `main` y la carpeta `/web`. Si no aparece `/web` como opción, mueve el contenido de `web/` a `docs/` y elige `/docs`.
+En *Settings → Pages*, elige *Deploy from a branch*, la rama `main` y la carpeta `/docs`. Cada vez que subas cambios a `docs/` la web se actualiza sola.
 
 ## Cómo elige la impresión
 
