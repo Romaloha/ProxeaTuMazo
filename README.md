@@ -15,8 +15,19 @@ La web está en `docs/` y funciona entera en el navegador: no necesita servidor 
    - `1 Sol Ring (FRC) 21`: exportación de Moxfield, Archidekt o Arena; le da prioridad a esa edición.
    - `1 | Sol Ring | frc | 21 | es`: impresión exacta.
    - `# Nombre del mazo` empieza un mazo nuevo.
-2. Pulsa **Buscar cartas**. Para cada carta elige la mejor impresión y puedes cambiarla en su desplegable.
-3. Pulsa **Generar PDF** y se descarga `Crea_tu_proxy.pdf`.
+2. Elige las opciones de impresión (ver abajo) y pulsa **Buscar cartas**. Para cada carta elige la mejor impresión.
+3. Pulsa en una carta para ver **todas sus versiones** en una galería. El botón «Buscar más versiones» añade otros idiomas y las de baja resolución.
+4. Pulsa **Generar PDF** y se descarga `Crea_tu_proxy.pdf`.
+
+### Opciones
+
+- **Formato de corte**
+  - *Imprenta con guillotina*: 2 mm de sangrado, 4 mm entre cartas y marcas cortas en el margen.
+  - *Cartas juntas*: sin hueco entre cartas y con líneas de corte que cruzan el margen hasta el borde de la hoja, para cortar con cizalla o tijera (4 cortes a lo ancho y 4 a lo alto).
+  - *Personalizado*: tú eliges el sangrado, la separación y el tipo de marcas.
+- **Reverso**: negro con marco dorado, negro liso, **tu propia imagen** (se recorta a 63 × 88 mm) o sin reversos.
+- **Cartas de doble cara** (transformables y MDFC): la trasera en el reverso de la misma carta, como la original; como carta aparte; o solo la delantera. Se detectan con los datos de Scryfall: una carta es de doble cara cuando su `layout` es `transform`, `modal_dfc`… y cada cara (`card_faces`) trae su propia imagen.
+- **Volteo**: por el borde largo (lo normal) o por el corto. Los reversos se colocan en espejo para que cada uno caiga detrás de su carta.
 
 ### Probarla en tu ordenador
 
@@ -49,7 +60,35 @@ Preparado según los requisitos de Imprenta Soriano (baraja de cartas, 9 por hoj
 
 En la imprenta, pide como «páginas totales» el número que muestra la web (frentes + reversos).
 
-El preset «En casa» pone las cartas juntas, sin sangrado, para imprimir y recortar en casa.
+El formato «Cartas juntas» no lleva sangrado y sirve para imprimir y recortar en casa.
+
+## Grafo del código (graphify)
+
+El proyecto usa [graphify](https://github.com/safishamsi/graphify) para tener un grafo de conocimiento del código en `graphify-out/`:
+
+- `graphify-out/graph.html`: el grafo interactivo. Ábrelo en el navegador.
+- `graphify-out/GRAPH_REPORT.md`: un resumen de la arquitectura.
+- `CLAUDE.md`: las reglas para que Claude Code consulte el grafo antes de leer archivos.
+
+Para instalarlo:
+
+```powershell
+py -m pip install --user graphifyy
+```
+
+```powershell
+graphify install --platform claude
+```
+
+```powershell
+graphify claude install
+```
+
+Después de cambiar el código, actualiza el grafo (se hace en local, sin gastar llamadas a ninguna IA):
+
+```powershell
+graphify update .
+```
 
 ## Versión en Python (línea de comandos)
 

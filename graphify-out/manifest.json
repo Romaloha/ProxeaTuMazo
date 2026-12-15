@@ -1,0 +1,50 @@
+{
+  "cli/generar_pdf.py": {
+    "mtime": 1797344628.6089022,
+    "seen": 1797347202.78939,
+    "ast_hash": "bc8103c4779d1a2ef84bb96aba568eb3",
+    "semantic_hash": ""
+  },
+  "docs/app.js": {
+    "mtime": 1797347126.343852,
+    "seen": 1797347202.7893946,
+    "ast_hash": "4d632b64146315b5c42ea94e835cd355",
+    "semantic_hash": ""
+  },
+  "docs/style.css": {
+    "mtime": 1797347080.594465,
+    "seen": 1797347202.789397,
+    "ast_hash": "478907dc36db54f9c22c5a15a9cba3a2",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1797347182.2930734,
+    "seen": 1797347202.7893982,
+    "ast_hash": "83002ea5db332b40a385c8bc35c52169",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1797347233.3659034,
+    "seen": 1797347239.134787,
+    "ast_hash": "c29b4a20f98079e94b0952a1e02fa715",
+    "semantic_hash": ""
+  },
+  "docs/index.html": {
+    "mtime": 1797346957.0418198,
+    "seen": 1797347202.7894,
+    "ast_hash": "4da3c075ed8da518dfe48131c5043de4",
+    "semantic_hash": ""
+  },
+  "ejemplos/01_frodo_sam.txt": {
+    "mtime": 1797344394.7537928,
+    "seen": 1797347202.789401,
+    "ast_hash": "89bce7affcace4688b8e2faba1d8b8fe",
+    "semantic_hash": ""
+  },
+  "ejemplos/02_zimone_nuevas.txt": {
+    "mtime": 1797344394.790564,
+    "seen": 1797347202.7894018,
+    "ast_hash": "9ade59bff0f35c6a8b2f904b1fcdff1d",
+    "semantic_hash": ""
+  }
+}
