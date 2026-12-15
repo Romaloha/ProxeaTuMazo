@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797350202.4252515,
-    "seen": 1797350203.9836926,
-    "ast_hash": "5e5b43880ed77b984fbd2f598a5f289d",
+    "mtime": 1797350239.491712,
+    "seen": 1797350309.8430717,
+    "ast_hash": "26639f6f17ddd02ca475731ff26346c0",
     "semantic_hash": ""
   },
   "docs/index.html": {
@@ -54,9 +54,9 @@
     "semantic_hash": ""
   },
   "docs/reversos/catalogo.json": {
-    "mtime": 1797350139.589765,
-    "seen": 1797350203.9836893,
-    "ast_hash": "1cc5839a0eb8626a108dbe9804718c8e",
+    "mtime": 1797350299.1517062,
+    "seen": 1797350309.8430686,
+    "ast_hash": "b6d3b30ba0506e842aaf41eef28d2f1a",
     "semantic_hash": ""
   },
   "docs/reversos/bauer-troll.jpg": {
@@ -228,273 +228,285 @@
     "semantic_hash": ""
   },
   "cli/importar_reversos.py": {
-    "mtime": 1797350103.8037536,
-    "seen": 1797350203.9836867,
-    "ast_hash": "b0843c259206fd8a6362b570a4a333e7",
+    "mtime": 1797350297.002393,
+    "seen": 1797350309.843065,
+    "ast_hash": "3eb388a459fad313a1f3d56dd6b77e4b",
     "semantic_hash": ""
   },
   "docs/reversos/propio-00.jpg": {
-    "mtime": 1797350138.0768185,
-    "seen": 1797350203.983722,
+    "mtime": 1797350297.5975566,
+    "seen": 1797350309.8431025,
     "ast_hash": "945bfef06e774173ba11270aa1e7f176",
     "semantic_hash": ""
   },
   "docs/reversos/propio-00_mini.jpg": {
-    "mtime": 1797350138.0851316,
-    "seen": 1797350203.9837227,
+    "mtime": 1797350297.605758,
+    "seen": 1797350309.8431034,
     "ast_hash": "1a71231d6631a3eb717d2480ab82efa0",
     "semantic_hash": ""
   },
   "docs/reversos/propio-01.jpg": {
-    "mtime": 1797350138.1415844,
-    "seen": 1797350203.9837234,
+    "mtime": 1797350297.6617417,
+    "seen": 1797350309.8431044,
     "ast_hash": "eb5f4c449159f38525301c57b672ef9c",
     "semantic_hash": ""
   },
   "docs/reversos/propio-01_mini.jpg": {
-    "mtime": 1797350138.1513839,
-    "seen": 1797350203.9837244,
+    "mtime": 1797350297.6721506,
+    "seen": 1797350309.843105,
     "ast_hash": "c77c83a2079d690f53ca945cfeb5226e",
     "semantic_hash": ""
   },
   "docs/reversos/propio-02.jpg": {
-    "mtime": 1797350138.2044976,
-    "seen": 1797350203.9837255,
+    "mtime": 1797350297.7262187,
+    "seen": 1797350309.843106,
     "ast_hash": "995975b32262e1d592fdc49d03fb3dfc",
     "semantic_hash": ""
   },
   "docs/reversos/propio-02_mini.jpg": {
-    "mtime": 1797350138.214319,
-    "seen": 1797350203.9837263,
+    "mtime": 1797350297.7358775,
+    "seen": 1797350309.8431067,
     "ast_hash": "8a85ac4dff65d6f3fa03bb8eb12d3a35",
     "semantic_hash": ""
   },
   "docs/reversos/propio-03.jpg": {
-    "mtime": 1797350138.2731106,
-    "seen": 1797350203.9837272,
+    "mtime": 1797350297.7961402,
+    "seen": 1797350309.8431077,
     "ast_hash": "1b813cf3ec1951c5727f73acea98acbb",
     "semantic_hash": ""
   },
   "docs/reversos/propio-03_mini.jpg": {
-    "mtime": 1797350138.2833505,
-    "seen": 1797350203.983728,
+    "mtime": 1797350297.8064215,
+    "seen": 1797350309.8431084,
     "ast_hash": "4a8cc7987a3f638ff0be10590f9d90ba",
     "semantic_hash": ""
   },
   "docs/reversos/propio-04.jpg": {
-    "mtime": 1797350138.3391576,
-    "seen": 1797350203.9837284,
+    "mtime": 1797350297.8618128,
+    "seen": 1797350309.8431094,
     "ast_hash": "1c724533cf08c9a07f6ce0115d0e1048",
     "semantic_hash": ""
   },
   "docs/reversos/propio-04_mini.jpg": {
-    "mtime": 1797350138.3489735,
-    "seen": 1797350203.9837291,
+    "mtime": 1797350297.8714783,
+    "seen": 1797350309.8431098,
     "ast_hash": "6be716734454bbdf83b24d2071179275",
     "semantic_hash": ""
   },
   "docs/reversos/propio-05.jpg": {
-    "mtime": 1797350138.4098363,
-    "seen": 1797350203.9837298,
+    "mtime": 1797350297.933457,
+    "seen": 1797350309.8431108,
     "ast_hash": "7f2caa0e374b2fcdb80ab8d29d5a3c48",
     "semantic_hash": ""
   },
   "docs/reversos/propio-05_mini.jpg": {
-    "mtime": 1797350138.420287,
-    "seen": 1797350203.9837308,
+    "mtime": 1797350297.943163,
+    "seen": 1797350309.8431118,
     "ast_hash": "b9f7a33f96c0d5a716cb3a0b1c827db0",
     "semantic_hash": ""
   },
   "docs/reversos/propio-06.jpg": {
-    "mtime": 1797350138.481487,
-    "seen": 1797350203.9837315,
+    "mtime": 1797350298.0052187,
+    "seen": 1797350309.8431125,
     "ast_hash": "dcebc5e5df01edf85f95f51452c72ec5",
     "semantic_hash": ""
   },
   "docs/reversos/propio-06_mini.jpg": {
-    "mtime": 1797350138.4917722,
-    "seen": 1797350203.9837322,
+    "mtime": 1797350298.016443,
+    "seen": 1797350309.8431132,
     "ast_hash": "b622f802650e57aad9afb7c17bfd07eb",
     "semantic_hash": ""
   },
   "docs/reversos/propio-07.jpg": {
-    "mtime": 1797350138.5495896,
-    "seen": 1797350203.983733,
+    "mtime": 1797350298.0752423,
+    "seen": 1797350309.843114,
     "ast_hash": "59f0eb71a190b4e4038f2b3bdc3297ff",
     "semantic_hash": ""
   },
   "docs/reversos/propio-07_mini.jpg": {
-    "mtime": 1797350138.5584702,
-    "seen": 1797350203.9837337,
+    "mtime": 1797350298.0852282,
+    "seen": 1797350309.843115,
     "ast_hash": "a372683b7e963a81d4b70dfe76cf0998",
     "semantic_hash": ""
   },
   "docs/reversos/propio-08.jpg": {
-    "mtime": 1797350138.618353,
-    "seen": 1797350203.9837346,
+    "mtime": 1797350298.1457267,
+    "seen": 1797350309.8431158,
     "ast_hash": "4abf2fc4d8f408007e2797cb36d0ee37",
     "semantic_hash": ""
   },
   "docs/reversos/propio-08_mini.jpg": {
-    "mtime": 1797350138.627121,
-    "seen": 1797350203.9837353,
+    "mtime": 1797350298.1558216,
+    "seen": 1797350309.8431168,
     "ast_hash": "7ce1226ad1cbab9191b3b2b6a4d8bc96",
     "semantic_hash": ""
   },
   "docs/reversos/propio-09.jpg": {
-    "mtime": 1797350138.6872616,
-    "seen": 1797350203.983736,
+    "mtime": 1797350298.2162104,
+    "seen": 1797350309.8431177,
     "ast_hash": "b0bf6f9ab98982b1686497a533ceb3c4",
     "semantic_hash": ""
   },
   "docs/reversos/propio-09_mini.jpg": {
-    "mtime": 1797350138.6959636,
-    "seen": 1797350203.9837368,
+    "mtime": 1797350298.2254663,
+    "seen": 1797350309.8431187,
     "ast_hash": "d02b7e261d830a7082152b4bb0ab390f",
     "semantic_hash": ""
   },
   "docs/reversos/propio-10.jpg": {
-    "mtime": 1797350138.7600503,
-    "seen": 1797350203.9837377,
+    "mtime": 1797350298.2915294,
+    "seen": 1797350309.8431194,
     "ast_hash": "93ac07ad176108541dd4c2f43f390e3d",
     "semantic_hash": ""
   },
   "docs/reversos/propio-10_mini.jpg": {
-    "mtime": 1797350138.7698574,
-    "seen": 1797350203.9837384,
+    "mtime": 1797350298.301552,
+    "seen": 1797350309.8431203,
     "ast_hash": "6acf0d694874477e6bb88e2af64ad2dc",
     "semantic_hash": ""
   },
   "docs/reversos/propio-11.jpg": {
-    "mtime": 1797350138.8385677,
-    "seen": 1797350203.9837391,
+    "mtime": 1797350298.3654828,
+    "seen": 1797350309.843121,
     "ast_hash": "8de6fcbf9d4589a1d0d8e94448afe750",
     "semantic_hash": ""
   },
   "docs/reversos/propio-11_mini.jpg": {
-    "mtime": 1797350138.8489864,
-    "seen": 1797350203.9837399,
+    "mtime": 1797350298.3751588,
+    "seen": 1797350309.843122,
     "ast_hash": "bce0485d652c51f4b28c8af10bd4207b",
     "semantic_hash": ""
   },
   "docs/reversos/propio-12.jpg": {
-    "mtime": 1797350138.9160597,
-    "seen": 1797350203.9837406,
+    "mtime": 1797350298.4375062,
+    "seen": 1797350309.8431227,
     "ast_hash": "0c9511ea1c9fab31e8d5fdaf82e5d3c6",
     "semantic_hash": ""
   },
   "docs/reversos/propio-12_mini.jpg": {
-    "mtime": 1797350138.9258275,
-    "seen": 1797350203.9837415,
+    "mtime": 1797350298.4469097,
+    "seen": 1797350309.8431237,
     "ast_hash": "d44066f17911416b650050ecd3715922",
     "semantic_hash": ""
   },
   "docs/reversos/propio-13.jpg": {
-    "mtime": 1797350138.9903202,
-    "seen": 1797350203.9837422,
+    "mtime": 1797350298.5100284,
+    "seen": 1797350309.8431244,
     "ast_hash": "c347c500b44ca0ad4705ae315abc68d8",
     "semantic_hash": ""
   },
   "docs/reversos/propio-13_mini.jpg": {
-    "mtime": 1797350139.0001204,
-    "seen": 1797350203.983743,
+    "mtime": 1797350298.5200112,
+    "seen": 1797350309.8431253,
     "ast_hash": "451f5308116f610020864688f2f696be",
     "semantic_hash": ""
   },
   "docs/reversos/propio-14.jpg": {
-    "mtime": 1797350139.0659683,
-    "seen": 1797350203.9837437,
+    "mtime": 1797350298.5841799,
+    "seen": 1797350309.8431263,
     "ast_hash": "811be7c3637661676fdfcde3f2b239c4",
     "semantic_hash": ""
   },
   "docs/reversos/propio-14_mini.jpg": {
-    "mtime": 1797350139.075198,
-    "seen": 1797350203.9837446,
+    "mtime": 1797350298.593171,
+    "seen": 1797350309.843127,
     "ast_hash": "8f9b712efa5bca5253ee9d50d7e5f6ec",
     "semantic_hash": ""
   },
   "docs/reversos/propio-15.jpg": {
-    "mtime": 1797350139.14177,
-    "seen": 1797350203.9837453,
+    "mtime": 1797350298.6590376,
+    "seen": 1797350309.843128,
     "ast_hash": "89730054b64648c4cffa86cc48e1e2ee",
     "semantic_hash": ""
   },
   "docs/reversos/propio-15_mini.jpg": {
-    "mtime": 1797350139.1515036,
-    "seen": 1797350203.9837458,
+    "mtime": 1797350298.6687126,
+    "seen": 1797350309.8431287,
     "ast_hash": "9e3426a7326acd6f1d3ce7ea76d215c1",
     "semantic_hash": ""
   },
   "docs/reversos/propio-16.jpg": {
-    "mtime": 1797350139.2194033,
-    "seen": 1797350203.9837465,
+    "mtime": 1797350298.7329216,
+    "seen": 1797350309.8431296,
     "ast_hash": "3e4989cb1545313d7f311973de596c96",
     "semantic_hash": ""
   },
   "docs/reversos/propio-16_mini.jpg": {
-    "mtime": 1797350139.22924,
-    "seen": 1797350203.9837472,
+    "mtime": 1797350298.7432418,
+    "seen": 1797350309.8431304,
     "ast_hash": "2ab92e99d1de421d38c3225639000bc8",
     "semantic_hash": ""
   },
   "docs/reversos/propio-21.jpg": {
-    "mtime": 1797350139.2914035,
-    "seen": 1797350203.9837482,
+    "mtime": 1797350298.8059263,
+    "seen": 1797350309.843131,
     "ast_hash": "9a1f1365e49d76f5e3f73daf80c22107",
     "semantic_hash": ""
   },
   "docs/reversos/propio-21_mini.jpg": {
-    "mtime": 1797350139.3014822,
-    "seen": 1797350203.9837487,
+    "mtime": 1797350298.8154397,
+    "seen": 1797350309.843132,
     "ast_hash": "415edb51383809f22584d3689ba30640",
     "semantic_hash": ""
   },
   "docs/reversos/propio-22.jpg": {
-    "mtime": 1797350139.3604846,
-    "seen": 1797350203.9837494,
+    "mtime": 1797350298.8731227,
+    "seen": 1797350309.843133,
     "ast_hash": "a91d0387636e33110c77b460b0c10e06",
     "semantic_hash": ""
   },
   "docs/reversos/propio-22_mini.jpg": {
-    "mtime": 1797350139.3718271,
-    "seen": 1797350203.98375,
+    "mtime": 1797350298.8833067,
+    "seen": 1797350309.8431337,
     "ast_hash": "788858b08a97d1fdd5a8959c6d5e313d",
     "semantic_hash": ""
   },
   "docs/reversos/propio-23.jpg": {
-    "mtime": 1797350139.4299738,
-    "seen": 1797350203.983751,
+    "mtime": 1797350298.9366372,
+    "seen": 1797350309.8431344,
     "ast_hash": "cfb34e372af28fecf4e26eb718293122",
     "semantic_hash": ""
   },
   "docs/reversos/propio-23_mini.jpg": {
-    "mtime": 1797350139.4437985,
-    "seen": 1797350203.983752,
+    "mtime": 1797350298.9464686,
+    "seen": 1797350309.843135,
     "ast_hash": "23c5984bd0ad2a92d2ced015f4394c53",
     "semantic_hash": ""
   },
   "docs/reversos/propio-24.jpg": {
-    "mtime": 1797350139.5076463,
-    "seen": 1797350203.9837527,
+    "mtime": 1797350299.0116506,
+    "seen": 1797350309.843136,
     "ast_hash": "cfa061b9024bea5bd2214e8971290809",
     "semantic_hash": ""
   },
   "docs/reversos/propio-24_mini.jpg": {
-    "mtime": 1797350139.5185728,
-    "seen": 1797350203.9837534,
+    "mtime": 1797350299.0218468,
+    "seen": 1797350309.8431368,
     "ast_hash": "5b7836aee13d146991e9c785a775b12f",
     "semantic_hash": ""
   },
   "docs/reversos/propio-25.jpg": {
-    "mtime": 1797350139.5805297,
-    "seen": 1797350203.9837542,
+    "mtime": 1797350299.0814326,
+    "seen": 1797350309.8431375,
     "ast_hash": "55757e200dadb4360503b34152400263",
     "semantic_hash": ""
   },
   "docs/reversos/propio-25_mini.jpg": {
-    "mtime": 1797350139.589765,
-    "seen": 1797350203.983755,
+    "mtime": 1797350299.091609,
+    "seen": 1797350309.8431385,
     "ast_hash": "cc127a70663d85201c2de32e9e12e806",
+    "semantic_hash": ""
+  },
+  "docs/reversos/propio-26.jpg": {
+    "mtime": 1797350299.1429641,
+    "seen": 1797350309.84314,
+    "ast_hash": "35f8daa9c4c8aa7c61a475bb4f3d6c7e",
+    "semantic_hash": ""
+  },
+  "docs/reversos/propio-26_mini.jpg": {
+    "mtime": 1797350299.1517062,
+    "seen": 1797350309.8431406,
+    "ast_hash": "a3d525331e15eb50243a0680db16ab33",
     "semantic_hash": ""
   }
 }

@@ -49,6 +49,7 @@ TITULOS = {
     23: ("El Árbol Blanco (versión 2)", "Tierra Media"),
     24: ("La puerta redonda (versión 2)", "Tierra Media"),
     25: ("Dragón y su tesoro (versión 2)", "Fantasía"),
+    26: ("Proxy · Escarabajo", "Proxy"),
 }
 
 
@@ -85,8 +86,9 @@ def main():
         catalogo = [o for o in catalogo if o["id"] != id_]
         catalogo.append(entrada)
         print(f"ok {p.name} -> {id_} ({titulo})")
-    # primero los diseños propios (en orden), después el arte clásico
-    propios = sorted((o for o in catalogo if o["id"].startswith("propio-")), key=lambda o: o["id"])
+    # primero los reversos «Proxy», luego el resto de diseños propios (en orden) y al final el arte clásico
+    propios = sorted((o for o in catalogo if o["id"].startswith("propio-")),
+                     key=lambda o: (not o["titulo"].startswith("Proxy"), o["id"]))
     resto = [o for o in catalogo if not o["id"].startswith("propio-")]
     catalogo_path.write_text(json.dumps(propios + resto, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Catálogo: {len(propios)} propios + {len(resto)} de arte clásico")
