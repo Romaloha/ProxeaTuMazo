@@ -43,6 +43,7 @@ TITULOS = {
     18: ("Fénix", "Fuego"),
     19: ("Palacio de hielo", "Hielo"),
     20: ("Mandala sagrado", "Geometría"),
+    21: ("Dragón del sello arcano", "Fantasía"),
 }
 
 
