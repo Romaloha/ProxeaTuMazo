@@ -41,6 +41,16 @@ Después abre http://localhost:8000
 
 En *Settings → Pages*, elige *Deploy from a branch*, la rama `main` y la carpeta `/docs`. Cada vez que subas cambios a `docs/` la web se actualiza sola.
 
+## Buscar versiones y estilos
+
+Al pulsar una carta o «Ver N versiones» se abre la galería con todas sus versiones. En ella puedes:
+
+- **Buscar** por edición, número, artista, año o estilo: `sld`, `#2117`, `sld 2117`, `secret lair`, `guay`, `2019`…
+- **Pegar un enlace de Scryfall**, como `https://scryfall.com/card/sld/2117/island`, para ir directo a esa versión. Si no está en la lista (por ejemplo, porque solo existe en otro idioma), aparece un botón para traerla de Scryfall.
+- **Filtrar por estilo**: Normal, Sin borde, Arte completo, Sin texto, Showcase, Arte extendido, Marco antiguo, Secret Lair, Promo / especial o Foil especial. También por idioma. Cada filtro muestra cuántas versiones hay.
+
+Las cartas sin texto (como las tierras de arte de Secret Lair) se pueden elegir, pero nunca salen por defecto.
+
 ## Riftbound (League of Legends)
 
 La web tiene dos pestañas: **Magic: The Gathering** y **Riftbound**. La dirección `…/ProxeaTuMazo/#riftbound` abre directamente la de Riftbound, y cada pestaña guarda su propia lista.

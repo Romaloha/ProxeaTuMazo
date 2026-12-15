@@ -140,6 +140,16 @@
     <button id="galCerrar" class="secundario" aria-label="Cerrar">✕</button>
   </div>
   <p class="nota" id="galNota"></p>
+  <div class="gal-filtros">
+    <input id="galBuscar" type="search" autocomplete="off" spellcheck="false"
+      placeholder="Busca por edición, número, artista o año (sld, #2117, Secret Lair, Rebecca Guay, 2019) o pega un enlace de Scryfall">
+    <div id="galEstilos" class="chips" aria-label="Estilo"></div>
+    <div id="galIdiomas" class="chips" aria-label="Idioma"></div>
+    <div id="galAnadir" class="gal-anadir" hidden>
+      <button id="galAnadirBtn" class="secundario"></button>
+      <span id="galAnadirMsg"></span>
+    </div>
+  </div>
   <div id="galRejilla" class="gal-rejilla"></div>
   <button id="galMas" class="secundario">Buscar más versiones (todos los idiomas y baja resolución)</button>
 </dialog>

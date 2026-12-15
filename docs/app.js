@@ -161,7 +161,7 @@ function valida(c) {
   if (pt.includes('serialized')) return false;
   if (['token', 'memorabilia', 'funny'].includes(c.set_type)) return false;
   if (['art_series', 'reversible_card', 'token', 'double_faced_token', 'emblem'].includes(c.layout)) return false;
-  if (c.textless || c.digital || c.oversized) return false;
+  if (c.digital || c.oversized) return false;   // las «sin texto» sí valen, pero puntúan bajo
   return !!caras(c).length;
 }
 
@@ -175,6 +175,7 @@ function puntos(c, e, quiereEs) {
   if (c.border_color === 'borderless') s -= 25;
   if ((c.frame_effects || []).some(f => ['showcase', 'extendedart', 'inverted'].includes(f))) s -= 15;
   if (c.full_art) s -= 20;
+  if (c.textless) s -= 40;
   if ((c.promo_types || []).some(p => ['surgefoil', 'galaxyfoil', 'textured', 'doublerainbow', 'poster'].includes(p))) s -= 10;
   if (['future', '1993', '1997'].includes(c.frame)) s -= 10;
   if ((c.promo_types || []).some(p => ['prerelease', 'datestamped'].includes(p))) s -= 5;   // sello con fecha
@@ -462,6 +463,7 @@ function etiqueta(c) {
   if (c.image_status !== 'highres_scan') extra.push('baja resolución');
   if (c.border_color === 'borderless') extra.push('sin borde');
   if (c.full_art) extra.push('arte completo');
+  if (c.textless) extra.push('sin texto');
   if (MALOS_SETS.includes(c.set) || c.promo) extra.push('promo/especial');
   return `${c.set.toUpperCase()} #${c.collector_number} · ${c.lang.toUpperCase()} · ${(c.released_at || '').slice(0, 4)} · ${c.set_name}${extra.length ? ' · ' + extra.join(', ') : ''}`;
 }
@@ -557,15 +559,142 @@ function pintar() {
 /* ---------------- galería de versiones ---------------- */
 let galEntrada = null, galRefrescar = null;
 
+const galFiltro = { estilo: null, idioma: null };
+
 function abrirGaleria(e, refrescar) {
   galEntrada = e; galRefrescar = refrescar;
+  galFiltro.estilo = null; galFiltro.idioma = null;
+  $('galBuscar').value = '';
   pintarGaleria();
   $('galeria').showModal();
 }
 
+// Estilo de diseño de una impresión, para los filtros de la galería
+function estilosDe(c) {
+  if (c.rb) {
+    if (c.variante) return [c.variante[0].toUpperCase() + c.variante.slice(1)];
+    return [RB_PROMO.includes(c.set) ? 'Promo' : 'Normal'];
+  }
+  const t = [];
+  const fe = c.frame_effects || [], pt = c.promo_types || [];
+  if (c.set === 'sld') t.push('Secret Lair');
+  else if (MALOS_SETS.includes(c.set) || c.set_type === 'promo' || c.promo) t.push('Promo / especial');
+  if (c.border_color === 'borderless') t.push('Sin borde');
+  if (c.full_art) t.push('Arte completo');
+  if (c.textless) t.push('Sin texto');
+  if (fe.includes('showcase')) t.push('Showcase');
+  if (fe.includes('extendedart')) t.push('Arte extendido');
+  if (['1993', '1997'].includes(c.frame)) t.push('Marco antiguo');
+  if (c.frame === 'future') t.push('Marco futurista');
+  if (fe.includes('etched') || pt.some(p => ['surgefoil', 'galaxyfoil', 'textured', 'doublerainbow'].includes(p))) t.push('Foil especial');
+  if (!t.length) t.push('Normal');
+  return t;
+}
+
+const textoDe = new WeakMap();
+function textoBusqueda(c) {
+  if (!textoDe.has(c)) textoDe.set(c, norm([
+    c.set, c.set_name, c.artist, c.flavor_name, c.printed_name, c.lang, c.frame, c.variante,
+    ...(c.frame_effects || []), ...(c.promo_types || []), ...estilosDe(c),
+  ].filter(Boolean).join(' ')));
+  return textoDe.get(c);
+}
+
+// «sld 2117», «sld #2117» o un enlace de Scryfall: una impresión concreta
+function impresionPedida(q) {
+  const u = q.match(/scryfall\.com\/card\/([a-z0-9]+)\/([^/\s?#]+)(?:\/([a-z]{2,3})\/[^/\s?#]+)?/i);
+  if (u) return { set: u[1].toLowerCase(), num: decodeURIComponent(u[2]).toLowerCase(), lang: u[3] ? u[3].toLowerCase() : null };
+  const m = q.trim().match(/^([a-z0-9]{2,6})\s+#?(\d+[a-z★]*)$/i);
+  if (m && !/^\d+$/.test(m[1])) return { set: m[1].toLowerCase(), num: m[2].toLowerCase(), lang: null };
+  return null;
+}
+
+const mismoNumero = (a, b) => String(a).toLowerCase().replace(/^0+/, '') === String(b).toLowerCase().replace(/^0+/, '');
+
+function coincideBusqueda(c, q) {
+  const pedida = impresionPedida(q);
+  if (pedida) return c.set === pedida.set && mismoNumero(c.collector_number, pedida.num) && (!pedida.lang || c.lang === pedida.lang);
+  return norm(q).split(/\s+/).filter(Boolean).every(t => {
+    const n = t.replace(/^#/, '');
+    if (/^\d+[a-z★]?$/.test(n)) {
+      if (mismoNumero(c.collector_number, n)) return true;
+      return !t.startsWith('#') && /^\d{4}$/.test(n) && (c.released_at || '').startsWith(n);   // un año
+    }
+    return textoBusqueda(c).includes(t);
+  });
+}
+
+function chips(caja, valores, total, actual, alElegir) {
+  caja.innerHTML = '';
+  if (valores.size < 2 && actual === null) return;
+  for (const [v, n] of [[null, total], ...valores]) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (actual === v ? ' activo' : '');
+    b.append(v === null ? 'Todas' : v);
+    const s = document.createElement('small'); s.textContent = n;
+    b.append(s);
+    b.addEventListener('click', () => alElegir(v));
+    caja.appendChild(b);
+  }
+}
+
+async function anadirImpresion(pedida) {
+  const e = galEntrada;
+  const msg = $('galAnadirMsg');
+  $('galAnadirBtn').disabled = true;
+  msg.textContent = 'Buscando en Scryfall…';
+  try {
+    const langs = pedida.lang ? [pedida.lang] : (opciones().quiereEs ? ['es', null] : [null]);
+    let c = null;
+    for (const lang of langs) {
+      c = await sf(`${API}/cards/${pedida.set}/${encodeURIComponent(pedida.num)}${lang ? '/' + lang : ''}`);
+      if (c) break;
+    }
+    if (!c) { msg.textContent = `No existe ${pedida.set.toUpperCase()} #${pedida.num} en Scryfall.`; return; }
+    if (e.base && oracleDe(c) !== oracleDe(e.base)) { msg.textContent = `${pedida.set.toUpperCase()} #${pedida.num} es «${c.name}», no esta carta.`; return; }
+    if (!valida(c)) { msg.textContent = 'Esa impresión no tiene una imagen que se pueda imprimir.'; return; }
+    let i = e.cands.findIndex(x => x.id === c.id);
+    if (i < 0) { e.cands.push(c); i = e.cands.length - 1; }
+    e.elegida = i;
+    galRefrescar();
+    $('galeria').close();
+  } finally {
+    $('galAnadirBtn').disabled = false;
+  }
+}
+
 function pintarGaleria() {
   const e = galEntrada;
-  $('galTitulo').textContent = `${e.nombre} · ${e.cands.length} versiones`;
+  const q = $('galBuscar').value.trim();
+  // filtros: primero el texto, luego estilo e idioma (los contadores de cada grupo respetan los demás filtros)
+  const porTexto = e.cands.map((c, i) => ({ c, i })).filter(({ c }) => !q || coincideBusqueda(c, q));
+  const pasaEstilo = c => !galFiltro.estilo || estilosDe(c).includes(galFiltro.estilo);
+  const pasaIdioma = c => !galFiltro.idioma || c.lang === galFiltro.idioma;
+  const cuenta = (lista, clave) => {
+    const m = new Map();
+    for (const { c } of lista) for (const k of clave(c)) m.set(k, (m.get(k) || 0) + 1);
+    return new Map([...m].sort((a, b) => b[1] - a[1]));
+  };
+  const conIdioma = porTexto.filter(x => pasaIdioma(x.c)), conEstilo = porTexto.filter(x => pasaEstilo(x.c));
+  chips($('galEstilos'), cuenta(conIdioma, estilosDe), conIdioma.length, galFiltro.estilo,
+    v => { galFiltro.estilo = v; pintarGaleria(); });
+  chips($('galIdiomas'), cuenta(conEstilo, c => [c.lang.toUpperCase()]), conEstilo.length,
+    galFiltro.idioma ? galFiltro.idioma.toUpperCase() : null,
+    v => { galFiltro.idioma = v && v.toLowerCase(); pintarGaleria(); });
+  const visibles = porTexto.filter(x => pasaEstilo(x.c) && pasaIdioma(x.c));
+
+  const pedida = !e.cands[0]?.rb && impresionPedida(q);
+  $('galAnadir').hidden = !(pedida && !visibles.length);
+  if (pedida && !visibles.length) {
+    $('galAnadirBtn').textContent = `Traer ${pedida.set.toUpperCase()} #${pedida.num} de Scryfall`;
+    $('galAnadirBtn').onclick = () => anadirImpresion(pedida);
+    $('galAnadirMsg').textContent = 'No está entre estas versiones (quizá por idioma o porque solo existe en baja resolución).';
+  }
+
+  $('galTitulo').textContent = visibles.length === e.cands.length
+    ? `${e.nombre} · ${e.cands.length} versiones`
+    : `${e.nombre} · ${visibles.length} de ${e.cands.length} versiones`;
   $('galNota').textContent = e.cands[0]?.rb
     ? 'Todas las versiones de Riftbound: normal, promos, arte alternativo, firma y sobrenumeradas. Todas en inglés.'
     : e.todas
@@ -573,7 +702,13 @@ function pintarGaleria() {
     : 'Versiones en alta resolución en español o inglés. Pulsa el botón de abajo para ver también otros idiomas y las de baja resolución.';
   const rej = $('galRejilla');
   rej.innerHTML = '';
-  e.cands.forEach((c, i) => {
+  if (!visibles.length) {
+    const p = document.createElement('p');
+    p.className = 'gal-vacia';
+    p.textContent = 'Ninguna versión coincide con la búsqueda.';
+    rej.appendChild(p);
+  }
+  visibles.forEach(({ c, i }) => {
     const b = document.createElement('button');
     b.className = 'gal-item' + (i === e.elegida ? ' sel' : '') + (c.image_status !== 'highres_scan' ? ' baja' : '');
     const img = document.createElement('img');
@@ -938,6 +1073,7 @@ $('btnBuscar').addEventListener('click', buscar);
 $('btnPdf').addEventListener('click', generarPdf);
 $('galCerrar').addEventListener('click', () => $('galeria').close());
 $('galMas').addEventListener('click', masVersiones);
+$('galBuscar').addEventListener('input', () => { if (galEntrada) pintarGaleria(); });
 $('optReversoImg').addEventListener('change', ev => cargarReversoPropio(ev.target.files[0]));
 
 const PH_MTG = $('lista').placeholder;

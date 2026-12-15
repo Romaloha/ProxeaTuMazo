@@ -162,6 +162,17 @@ dialog#galeria::backdrop { background: rgba(0,0,0,.7); }
   gap: 12px;
   margin: 12px 0 16px;
 }
+.gal-filtros { display: flex; flex-direction: column; gap: 8px; margin: 0 0 14px; }
+.gal-filtros input[type="search"] { width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--text); font: inherit; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; color: var(--muted);
+  font: inherit; font-size: 13px; cursor: pointer; }
+.chip:hover { color: var(--text); }
+.chip.activo { border-color: var(--accent); color: var(--accent); }
+.chip small { opacity: .7; margin-left: 4px; }
+.gal-anadir { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.gal-vacia { grid-column: 1 / -1; color: var(--muted); padding: 20px 0; }
 .gal-item { background: none; border: 2px solid transparent; border-radius: 8px; padding: 4px; color: var(--text); cursor: pointer; text-align: left; font: inherit; }
 .gal-item:hover { border-color: var(--line); }
 .gal-item.sel { border-color: var(--accent); }
