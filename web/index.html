@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crea tu proxy</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>Crea tu proxy</h1>
+  <p class="sub">Pega tu lista de Magic (en español o en inglés) y te preparo un PDF listo para imprimir: A4, 9 cartas por hoja y en alta resolución.</p>
+</header>
+
+<main>
+  <section class="panel" id="entrada">
+    <h2>1 · Tu lista</h2>
+    <textarea id="lista" spellcheck="false" placeholder="# Mi mazo
+1 Sol Ring
+1 El Anillo Único
+4 Bosque
+1 Swords to Plowshares (FRC) 37
+1 | Arcane Signet | frc | 20 | es"></textarea>
+    <details class="ayuda">
+      <summary>Formatos que entiende</summary>
+      <ul>
+        <li><code>1 Sol Ring</code>, <code>1x Sol Ring</code> o <code>Sol Ring</code>: el nombre en inglés o en español.</li>
+        <li><code>1 Sol Ring (FRC) 21</code>: exportación de Moxfield, Archidekt o Arena (le da prioridad a esa edición).</li>
+        <li><code>1 | Sol Ring | frc | 21 | es</code>: impresión exacta (set, número e idioma).</li>
+        <li><code># Nombre del mazo</code>: empieza un mazo nuevo (en hoja nueva si lo marcas abajo).</li>
+        <li>Se ignoran las líneas vacías, las que empiezan por <code>//</code> y las cabeceras como «Commander», «Deck» o «Sideboard».</li>
+      </ul>
+    </details>
+
+    <div class="opciones">
+      <label>Idioma
+        <select id="optIdioma">
+          <option value="es">Español si hay en alta resolución; si no, inglés</option>
+          <option value="en">Solo inglés</option>
+        </select>
+      </label>
+      <label>Formato de impresión
+        <select id="optPreset">
+          <option value="soriano">Imprenta (2 mm de sangrado, 4 mm entre cartas, marcas de corte)</option>
+          <option value="casa">En casa (cartas juntas, sin sangrado)</option>
+        </select>
+      </label>
+      <label>Reverso
+        <select id="optReverso">
+          <option value="marco">Negro con marco dorado</option>
+          <option value="negro">Negro liso</option>
+          <option value="ninguno">Sin reversos (solo frentes)</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="optHojaNueva" checked> Cada mazo en hoja nueva</label>
+      <label class="check"><input type="checkbox" id="optDobleCara" checked> Cartas de doble cara: imprimir también la trasera</label>
+    </div>
+    <button id="btnBuscar" class="primario">Buscar cartas</button>
+    <div id="progreso" class="progreso" hidden><div class="barra"><span></span></div><p></p></div>
+  </section>
+
+  <section class="panel" id="resultado" hidden>
+    <h2>2 · Revisa las ediciones</h2>
+    <p class="nota">Elegí la mejor impresión de cada carta: en alta resolución, preferiblemente en español y con arte normal (sin Secret Lair, promos, borderless ni full art). Puedes cambiarla en el desplegable.</p>
+    <div id="avisos"></div>
+    <div id="resumen" class="resumen"></div>
+    <div id="rejilla" class="rejilla"></div>
+  </section>
+
+  <section class="panel" id="pdf" hidden>
+    <h2>3 · Genera el PDF</h2>
+    <button id="btnPdf" class="primario">Generar PDF</button>
+    <div id="progresoPdf" class="progreso" hidden><div class="barra"><span></span></div><p></p></div>
+    <p id="descarga"></p>
+  </section>
+</main>
+
+<footer>
+  Imágenes y datos de <a href="https://scryfall.com" target="_blank" rel="noopener">Scryfall</a>. Proxies solo para uso personal en partidas caseras: no se pueden vender ni usar en torneos. Magic: The Gathering es una marca de Wizards of the Coast.
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

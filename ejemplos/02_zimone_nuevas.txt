@@ -1,0 +1,25 @@
+# Mazo 2 - Zimone: solo las 24 cartas nuevas. Formato: cantidad | nombre | set | numero | idioma
+1 | Flooded Strand | mh3 | 220 | en
+1 | Windswept Heath | ktk | 248 | en
+1 | Wooded Foothills | mh3 | 236 | en
+1 | Polluted Delta | mh3 | 224 | en
+1 | Brokers Hideout | snc | 248 | en
+1 | Prismatic Vista | zne | 27 | en
+1 | Lotus Cobra | trc | 466 | es
+1 | Escape Tunnel | tmt | 184 | es
+1 | Coral Atoll | cmr | 480 | en
+1 | Jungle Basin | cmr | 484 | en
+1 | Overwhelming Stampede | msc | 178 | es
+1 | Avenger of Zendikar | ecc | 98 | es
+1 | They Came from the Pipes | dsc | 14 | en
+1 | Arcane Denial | soc | 187 | es
+1 | Kheru Spellsnatcher | dsc | 119 | en
+1 | Heroic Intervention | trc | 465 | es
+1 | Icetill Explorer | eoe | 192 | en
+1 | Azusa, Lost but Seeking | cmm | 274 | en
+1 | Craterhoof Behemoth | cmm | 280 | en
+1 | Rampaging Baloths | eoc | 104 | en
+1 | Nature's Lore | soc | 278 | es
+1 | Tireless Tracker | trc | 471 | es
+1 | Koma, Cosmos Serpent | mkc | 213 | en
+1 | Sapling Nursery | ecl | 192 | es

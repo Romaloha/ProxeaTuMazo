@@ -1,0 +1,97 @@
+# Mazo 1 - Frodo y Sam. Formato: cantidad | nombre | set | numero | idioma
+1 | Frodo, Adventurous Hobbit | ltc | 2 | en
+1 | Sam, Loyal Attendant | ltc | 7 | en
+1 | Academy Manufactor | moc | 346 | en
+1 | Agent of the Iron Throne | clb | 107 | en
+1 | Anguished Unmaking | trc | 472 | es
+1 | Anointed Procession | akh | 2 | en
+1 | Arcane Signet | frc | 20 | es
+1 | Assassin's Trophy | ecc | 119 | es
+1 | Bag End | ltc | 396 | en
+1 | Bala Ged Recovery | znr | 180 | en
+1 | Banquet Guests | ltc | 47 | en
+1 | Barad-dûr | ltr | 340 | en
+1 | Bartolomé del Presidio | lci | 224 | en
+1 | Bilbo's Ring | ltr | 298 | en
+1 | Birds of Paradise | rav | 153 | es
+1 | Black Market Connections | msc | 155 | es
+1 | Blossoming Bogbeast | soc | 264 | es
+1 | Bolas's Citadel | war | 79 | en
+1 | Boseiju, Who Endures | neo | 266 | en
+1 | Bountiful Promenade | msc | 226 | es
+1 | Brushland | fic | 377 | es
+1 | Call of the Ring | ltr | 355 | en
+1 | Canopy Vista | trc | 515 | es
+1 | Caretaker's Talent | blb | 6 | en
+1 | Chatterfang, Squirrel General | mh2 | 151 | en
+1 | Command Tower | frc | 22 | es
+1 | Delighted Halfling | ltr | 363 | en
+1 | Exotic Orchard | frc | 70 | es
+1 | Fangorn Forest | ltc | 407 | en
+1 | Farmer Cotton | ltc | 55 | en
+1 | Farseek | rav | 163 | es
+4 | Forest | trk | 326 | es
+1 | Gilded Goose | soc | 269 | es
+1 | Godless Shrine | trk | 285 | es
+1 | Grim Hireling | clb | 755 | en
+1 | Heroic Intervention | trc | 465 | es
+1 | Idol of Oblivion | onc | 134 | en
+1 | Indatha Triome | iko | 248 | en
+1 | Inherited Envelope | ltr | 242 | en
+1 | Isolated Chapel | frc | 74 | es
+1 | Jaheira, Friend of the Forest | clb | 237 | en
+1 | Lotho, Corrupt Shirriff | ltr | 213 | en
+1 | Marionette Apprentice | mh3 | 100 | en
+1 | Marionette Master | kld | 90 | en
+1 | Marsh Flats | spg | 110 | es
+1 | Meriadoc Brandybuck | ltr | 177 | en
+1 | Minas Morgul, Dark Fortress | ltc | 514 | en
+1 | Minas Tirith | ltr | 341 | en
+1 | Mirkwood Bats | sld | 2565 | en
+1 | Mondrak, Glory Dominus | one | 23 | en
+1 | Murmuring Bosk | dmc | 220 | en
+1 | Nadier's Nightblade | cmr | 136 | en
+1 | Nature's Lore | soc | 278 | es
+1 | Ocelot Pride | mh3 | 38 | en
+1 | Ondu Inversion | znr | 30 | en
+1 | Open the Way | mat | 23 | en
+1 | Orcish Bowmasters | hoc | 19 | en
+1 | Overgrown Tomb | trk | 289 | es
+1 | Parallel Lives | mar | 36 | es
+1 | Peregrin Took | ltr | 181 | en
+1 | Pitiless Plunderer | fic | 281 | es
+2 | Plains | trk | 318 | es
+1 | Prize Pig | ltc | 43 | en
+1 | Rapacious Guest | ltc | 28 | en
+1 | Reprocess | td2 | 77 | en
+1 | Revitalizing Repast | mh3 | 256 | en
+1 | Samwise Gamgee | ltr | 819 | en
+1 | Sandsteppe Citadel | ecc | 164 | es
+1 | Savvy Hunter | eld | 200 | en
+1 | Sol Ring | frc | 21 | es
+1 | Sunpetal Grove | trc | 565 | es
+1 | Swamp | trk | 322 | es
+1 | Swords to Plowshares | frc | 37 | es
+1 | Teferi's Protection | sta | 11 | en
+1 | Temple Garden | trk | 301 | es
+1 | The Battle of Bywater | ltr | 2 | en
+1 | The Black Gate | ltc | 80 | en
+1 | The Dead Marshes | ltc | 405 | en
+1 | The Gaffer | ltc | 12 | en
+1 | The Meathook Massacre | mid | 112 | en
+1 | The One Ring | ltr | 380 | en
+1 | The Ring Goes South | ltr | 186 | en
+1 | The Shire | ltr | 345 | en
+1 | Three Visits | msc | 181 | es
+1 | Tireless Provisioner | sld | 2057 | es
+1 | Toxic Deluge | soc | 120 | es
+1 | Undergrowth Stadium | cmr | 359 | en
+1 | Vanquish the Horde | trc | 432 | es
+1 | Vault of Champions | trc | 576 | es
+1 | Verdant Catacombs | spg | 113 | es
+1 | Viscera Seer | soc | 229 | es
+1 | Vito, Thorn of the Dusk Rose | m21 | 127 | en
+1 | Warren Soultrader | mh3 | 110 | en
+1 | Windswept Heath | ktk | 248 | en
+1 | Witch Enchanter | mh3 | 239 | en
+1 | Woodland Cemetery | ecc | 176 | es
