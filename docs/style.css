@@ -9,6 +9,7 @@
   --err: #e06060;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
   margin: 0;
   background: var(--bg);
@@ -103,5 +104,52 @@ button.primario:disabled { opacity: .5; cursor: wait; }
 .carta.lowres img { outline: 2px solid var(--warn); }
 .carta.error .nombre { color: var(--err); }
 #descarga a { color: var(--accent); font-weight: 600; }
+input[type="number"], input[type="file"] {
+  background: #0d0d0f;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 7px 8px;
+  font: inherit;
+  font-size: 14px;
+}
+.reverso-preview { width: 90px; border-radius: 5px; align-self: end; }
+button.secundario {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+button.secundario:disabled { opacity: .5; cursor: default; }
+.carta img.abre { cursor: zoom-in; }
+.carta .versiones { font-size: 12px; padding: 5px 8px; }
+dialog#galeria {
+  width: min(1000px, 94vw);
+  max-height: 88vh;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+}
+dialog#galeria::backdrop { background: rgba(0,0,0,.7); }
+.gal-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.gal-cabecera h3 { margin: 0; color: var(--accent); }
+.gal-rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 12px 0 16px;
+}
+.gal-item { background: none; border: 2px solid transparent; border-radius: 8px; padding: 4px; color: var(--text); cursor: pointer; text-align: left; font: inherit; }
+.gal-item:hover { border-color: var(--line); }
+.gal-item.sel { border-color: var(--accent); }
+.gal-item img { width: 100%; aspect-ratio: 488 / 680; border-radius: 4.5% / 3.2%; display: block; background: #0d0d0f; }
+.gal-item span { display: block; font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
+.gal-item.baja span { color: var(--warn); }
 footer { color: var(--muted); font-size: 12px; padding-bottom: 30px; }
 footer a { color: var(--muted); }

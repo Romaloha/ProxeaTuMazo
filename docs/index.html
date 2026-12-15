@@ -40,29 +40,65 @@
           <option value="en">Solo inglés</option>
         </select>
       </label>
-      <label>Formato de impresión
+      <label>Formato de corte
         <select id="optPreset">
-          <option value="soriano">Imprenta (2 mm de sangrado, 4 mm entre cartas, marcas de corte)</option>
-          <option value="casa">En casa (cartas juntas, sin sangrado)</option>
+          <option value="soriano">Imprenta con guillotina: 2 mm de sangrado, 4 mm entre cartas</option>
+          <option value="juntas">Cartas juntas con líneas de corte de borde a borde (cizalla o tijera)</option>
+          <option value="personal">Personalizado…</option>
         </select>
       </label>
-      <label>Reverso
+      <label>Reverso de las cartas
         <select id="optReverso">
           <option value="marco">Negro con marco dorado</option>
           <option value="negro">Negro liso</option>
+          <option value="imagen">Mi propia imagen…</option>
           <option value="ninguno">Sin reversos (solo frentes)</option>
         </select>
       </label>
+      <label>Cartas de doble cara
+        <select id="optDobleCara">
+          <option value="reverso">Trasera en el reverso de la misma carta, como la original</option>
+          <option value="aparte">Trasera como carta aparte (para enfundar juntas)</option>
+          <option value="no">Solo la cara delantera</option>
+        </select>
+      </label>
+      <label>Impresión a doble cara
+        <select id="optVolteo">
+          <option value="largo">Volteo por el borde largo (lo normal)</option>
+          <option value="corto">Volteo por el borde corto</option>
+        </select>
+      </label>
       <label class="check"><input type="checkbox" id="optHojaNueva" checked> Cada mazo en hoja nueva</label>
-      <label class="check"><input type="checkbox" id="optDobleCara" checked> Cartas de doble cara: imprimir también la trasera</label>
     </div>
+    <div class="opciones" id="personal" hidden>
+      <label>Sangrado por carta (mm)
+        <input type="number" id="optBleed" min="0" max="5" step="0.5" value="1">
+      </label>
+      <label>Separación entre cartas (mm)
+        <input type="number" id="optGap" min="0" max="10" step="0.5" value="2">
+      </label>
+      <label>Marcas de corte
+        <select id="optMarcas">
+          <option value="largas">Líneas de borde a borde del margen</option>
+          <option value="cortas">Marcas cortas en el margen</option>
+          <option value="ninguna">Sin marcas</option>
+        </select>
+      </label>
+    </div>
+    <div class="opciones" id="reversoPropio" hidden>
+      <label>Imagen del reverso (JPG o PNG, vertical; se recorta a 63 × 88 mm)
+        <input type="file" id="optReversoImg" accept="image/png,image/jpeg,image/webp">
+      </label>
+      <img id="reversoPreview" class="reverso-preview" alt="" hidden>
+    </div>
+    <p class="nota" id="notaCorte"></p>
     <button id="btnBuscar" class="primario">Buscar cartas</button>
     <div id="progreso" class="progreso" hidden><div class="barra"><span></span></div><p></p></div>
   </section>
 
   <section class="panel" id="resultado" hidden>
     <h2>2 · Revisa las ediciones</h2>
-    <p class="nota">Elegí la mejor impresión de cada carta: en alta resolución, preferiblemente en español y con arte normal (sin Secret Lair, promos, borderless ni full art). Puedes cambiarla en el desplegable.</p>
+    <p class="nota">Elegí la mejor impresión de cada carta: en alta resolución, preferiblemente en español y con arte normal (sin Secret Lair, promos, borderless ni full art). Pulsa en una carta para ver todas sus versiones y elegir otra.</p>
     <div id="avisos"></div>
     <div id="resumen" class="resumen"></div>
     <div id="rejilla" class="rejilla"></div>
@@ -75,6 +111,16 @@
     <p id="descarga"></p>
   </section>
 </main>
+
+<dialog id="galeria">
+  <div class="gal-cabecera">
+    <h3 id="galTitulo"></h3>
+    <button id="galCerrar" class="secundario" aria-label="Cerrar">✕</button>
+  </div>
+  <p class="nota" id="galNota"></p>
+  <div id="galRejilla" class="gal-rejilla"></div>
+  <button id="galMas" class="secundario">Buscar más versiones (todos los idiomas y baja resolución)</button>
+</dialog>
 
 <footer>
   Imágenes y datos de <a href="https://scryfall.com" target="_blank" rel="noopener">Scryfall</a>. Proxies solo para uso personal en partidas caseras: no se pueden vender ni usar en torneos. Magic: The Gathering es una marca de Wizards of the Coast.

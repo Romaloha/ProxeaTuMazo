@@ -9,8 +9,8 @@ const PT = 72 / 25.4;
 const mm = v => v * PT;
 
 const PRESETS = {
-  soriano: { bleed: 2, gap: 4, marks: true },
-  casa: { bleed: 0, gap: 0, marks: true },
+  soriano: { bleed: 2, gap: 4, marks: 'cortas' },
+  juntas: { bleed: 0, gap: 0, marks: 'largas' },
 };
 
 const MALOS_SETS = ['sld', 'plst', 'tle', 'tmt', 'tmc', 'pio'];
@@ -231,14 +231,35 @@ function leerLista(texto) {
 /* ---------------- estado y búsqueda ---------------- */
 let MAZOS = [];
 
+const limitar = (v, a, b) => Math.min(b, Math.max(a, Number.isFinite(v) ? v : a));
+
 function opciones() {
+  const p = $('optPreset').value;
+  let preset = PRESETS[p];
+  if (p === 'personal') {
+    const bleed = limitar(parseFloat($('optBleed').value), 0, 5);
+    // que quepan 3 cartas a lo ancho dejando al menos 1 mm de margen
+    const gapMax = Math.max(0, (PAGE_W - COLS * CARD_W - 2 * bleed - 2) / (COLS - 1));
+    preset = { bleed, gap: limitar(parseFloat($('optGap').value), 0, gapMax), marks: $('optMarcas').value };
+  }
   return {
     quiereEs: $('optIdioma').value === 'es',
-    preset: PRESETS[$('optPreset').value],
+    preset,
     reverso: $('optReverso').value,
+    dobleCara: $('optDobleCara').value,     // reverso | aparte | no
+    volteo: $('optVolteo').value,           // largo | corto
     hojaNueva: $('optHojaNueva').checked,
-    dobleCara: $('optDobleCara').checked,
   };
+}
+
+function pintarNotaCorte() {
+  const { preset: p } = opciones();
+  const notas = {
+    soriano: 'Para imprenta con guillotina: cada carta lleva 2 mm de sangrado y hay 4 mm entre cartas, con marcas de corte en los márgenes. Pide corte a 63 × 88 mm.',
+    juntas: 'Las cartas van pegadas, sin hueco entre ellas, y las líneas de corte cruzan el margen hasta el borde de la hoja: alinea la cizalla o la regla con cada línea y corta de lado a lado. Son 4 cortes a lo ancho y 4 a lo alto por hoja.',
+    personal: `Personalizado: ${p.bleed} mm de sangrado y ${p.gap} mm entre cartas. Con hueco entre cartas hay que cortar dos veces cada separación.`,
+  };
+  $('notaCorte').textContent = notas[$('optPreset').value];
 }
 
 function progreso(id, frac, texto) {
@@ -336,28 +357,19 @@ function etiqueta(c) {
   return `${c.set.toUpperCase()} #${c.collector_number} · ${c.lang.toUpperCase()} · ${(c.released_at || '').slice(0, 4)} · ${c.set_name}${extra.length ? ' · ' + extra.join(', ') : ''}`;
 }
 
-function cartasImpresas(opt) {
-  let n = 0, hojas = 0;
-  const porMazo = MAZOS.map(m => {
-    let k = 0;
-    for (const e of m.entradas) {
-      if (e.error) continue;
-      k += e.qty * (opt.dobleCara ? caras(elegida(e)).length : 1);
-    }
-    return k;
-  });
-  for (const k of porMazo) n += k;
-  hojas = opt.hojaNueva ? porMazo.reduce((h, k) => h + Math.ceil(k / 9), 0) : Math.ceil(n / 9);
-  return { n, hojas };
-}
+const conReversos = (sheets, opt) => opt.reverso !== 'ninguno' || sheets.some(s => s.some(it => it.back));
 
 function pintarResumen() {
   const opt = opciones();
-  const { n, hojas } = cartasImpresas(opt);
-  const paginas = opt.reverso === 'ninguno' ? hojas : hojas * 2;
+  const sheets = hojas(opt);
+  const n = sheets.reduce((k, s) => k + s.length, 0);
+  const dfc = sheets.reduce((k, s) => k + s.filter(it => it.back).length, 0);
+  const dobles = conReversos(sheets, opt);
+  const paginas = dobles ? sheets.length * 2 : sheets.length;
   $('resumen').innerHTML =
-    `<strong>${n}</strong> cartas para imprimir → <strong>${hojas}</strong> hojas A4 → <strong>${paginas}</strong> páginas en el PDF` +
-    (opt.reverso === 'ninguno' ? '' : ' (impares = frentes, pares = reversos)') +
+    `<strong>${n}</strong> cartas para imprimir → <strong>${sheets.length}</strong> ${sheets.length === 1 ? 'hoja' : 'hojas'} A4 → <strong>${paginas}</strong> páginas en el PDF` +
+    (dobles ? ' (impares = frentes, pares = reversos; imprime a doble cara)' : '') +
+    (dfc ? `. ${dfc} de doble cara llevan su trasera en el reverso` : '') +
     `. En la imprenta pide <strong>${paginas}</strong> páginas totales y 9 cartas por hoja.`;
 }
 
@@ -385,13 +397,9 @@ function pintar() {
       }
       if (e.aviso) avisos.push(['warn', `${e.nombre}: ${e.aviso}`]);
       const sel = document.createElement('select');
-      e.cands.forEach((c, i) => {
-        const o = document.createElement('option');
-        o.value = i; o.textContent = etiqueta(c);
-        sel.appendChild(o);
-      });
-      sel.value = e.elegida;
-      div.innerHTML = `<div class="imgs"><img loading="lazy" alt=""><span class="cant">${e.qty}×</span><span class="dfc" hidden>doble cara</span></div><div class="nombre"></div>`;
+      const btnVer = document.createElement('button');
+      btnVer.className = 'secundario versiones';
+      div.innerHTML = `<div class="imgs"><img class="abre" loading="lazy" alt="" title="Ver todas las versiones"><span class="cant">${e.qty}×</span><span class="dfc" hidden>doble cara</span></div><div class="nombre"></div>`;
       const actualizar = () => {
         const c = elegida(e);
         const cs = caras(c);
@@ -406,10 +414,22 @@ function pintar() {
           div.querySelector('.nombre').append(s);
         }
         div.classList.toggle('lowres', c.image_status !== 'highres_scan');
+        sel.innerHTML = '';
+        e.cands.forEach((cand, i) => {
+          const o = document.createElement('option');
+          o.value = i; o.textContent = etiqueta(cand);
+          sel.appendChild(o);
+        });
+        sel.value = e.elegida;
+        btnVer.textContent = `Ver ${e.cands.length} versiones`;
+        pintarResumen();
       };
-      sel.addEventListener('change', () => { e.elegida = +sel.value; actualizar(); pintarResumen(); });
+      sel.addEventListener('change', () => { e.elegida = +sel.value; actualizar(); });
+      const abrir = () => abrirGaleria(e, actualizar);
+      div.querySelector('img').addEventListener('click', abrir);
+      btnVer.addEventListener('click', abrir);
       actualizar();
-      div.appendChild(sel);
+      div.append(sel, btnVer);
       if (elegida(e).image_status !== 'highres_scan') avisos.push(['warn', `${e.nombre}: solo existe en baja resolución (se verá algo borrosa).`]);
       rej.appendChild(div);
     }
@@ -425,6 +445,86 @@ function pintar() {
   $('pdf').hidden = false;
 }
 
+/* ---------------- galería de versiones ---------------- */
+let galEntrada = null, galRefrescar = null;
+
+function abrirGaleria(e, refrescar) {
+  galEntrada = e; galRefrescar = refrescar;
+  pintarGaleria();
+  $('galeria').showModal();
+}
+
+function pintarGaleria() {
+  const e = galEntrada;
+  $('galTitulo').textContent = `${e.nombre} · ${e.cands.length} versiones`;
+  $('galNota').textContent = e.todas
+    ? 'Se muestran todas las versiones en papel. Las de texto naranja están en baja resolución y saldrán algo borrosas.'
+    : 'Versiones en alta resolución en español o inglés. Pulsa el botón de abajo para ver también otros idiomas y las de baja resolución.';
+  const rej = $('galRejilla');
+  rej.innerHTML = '';
+  e.cands.forEach((c, i) => {
+    const b = document.createElement('button');
+    b.className = 'gal-item' + (i === e.elegida ? ' sel' : '') + (c.image_status !== 'highres_scan' ? ' baja' : '');
+    const img = document.createElement('img');
+    img.loading = 'lazy'; img.alt = ''; img.src = caras(c)[0].normal;
+    const s = document.createElement('span');
+    s.textContent = etiqueta(c) + (caras(c).length > 1 ? ' · doble cara' : '');
+    b.append(img, s);
+    b.addEventListener('click', () => { e.elegida = i; galRefrescar(); $('galeria').close(); });
+    rej.appendChild(b);
+  });
+  $('galMas').hidden = !!e.todas;
+  $('galMas').disabled = false;
+  $('galMas').textContent = 'Buscar más versiones (todos los idiomas y baja resolución)';
+}
+
+async function masVersiones() {
+  const e = galEntrada;
+  $('galMas').disabled = true;
+  $('galMas').textContent = 'Buscando…';
+  try {
+    const todas = await todasLasPaginas(`oracleid:${oracleDe(e.base)} game:paper`, 8);
+    const ya = new Set(e.cands.map(c => c.id));
+    const quiereEs = opciones().quiereEs;
+    const nuevas = todas
+      .filter(c => valida(c) && !ya.has(c.id))
+      .map((c, i) => ({ c, s: (c.image_status === 'highres_scan' ? 1000 : 0) + puntos(c, e, quiereEs), i }))
+      .sort((a, b) => b.s - a.s || a.i - b.i)
+      .map(x => x.c);
+    e.cands.push(...nuevas);
+    e.todas = true;
+    galRefrescar();
+    pintarGaleria();
+  } catch (err) {
+    $('galMas').disabled = false;
+    $('galMas').textContent = 'Error: ' + err.message + ' (pulsa para reintentar)';
+  }
+}
+
+/* ---------------- reverso propio ---------------- */
+let REVERSO_PROPIO = null;   // dataURL 745 × 1040
+
+function cargarReversoPropio(file) {
+  if (!file) { REVERSO_PROPIO = null; $('reversoPreview').hidden = true; return; }
+  const url = URL.createObjectURL(file);
+  const im = new Image();
+  im.onload = () => {
+    // recorte tipo «cover» a la proporción de la carta
+    const W = 745, H = 1040;
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const esc = Math.max(W / im.naturalWidth, H / im.naturalHeight);
+    const w = im.naturalWidth * esc, h = im.naturalHeight * esc;
+    cv.getContext('2d').drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+    REVERSO_PROPIO = cv.toDataURL('image/jpeg', 0.92);
+    $('reversoPreview').src = REVERSO_PROPIO;
+    $('reversoPreview').hidden = false;
+    URL.revokeObjectURL(url);
+  };
+  im.onerror = () => alert('No se pudo leer esa imagen.');
+  im.src = url;
+}
+
 /* ---------------- PDF ---------------- */
 function cargarImagen(url) {
   return new Promise((res, rej) => {
@@ -436,13 +536,15 @@ function cargarImagen(url) {
   });
 }
 
-async function jpegConSangrado(url, bleedMm) {
+// girar180: para el volteo por el borde corto, la trasera va cabeza abajo respecto a la hoja
+async function jpegConSangrado(url, bleedMm, girar180 = false) {
   const im = await cargarImagen(url);
   const w = im.naturalWidth, h = im.naturalHeight;
   const b = Math.round(bleedMm * w / CARD_W);
   const cv = document.createElement('canvas');
   cv.width = w + 2 * b; cv.height = h + 2 * b;
   const g = cv.getContext('2d');
+  if (girar180) { g.translate(cv.width, cv.height); g.rotate(Math.PI); }
   g.fillStyle = '#000';
   g.fillRect(0, 0, cv.width, cv.height);          // esquinas redondeadas -> negro
   if (b) {                                         // sangrado: se estira el borde de la carta
@@ -478,15 +580,20 @@ function marcasCorte(page, m) {
   const xs = [], ys = [];
   for (let i = 0; i < COLS; i++) { const x = m.x0 + i * (CARD_W + m.gap); xs.push(x, x + CARD_W); }
   for (let i = 0; i < ROWS; i++) { const y = m.y0 + i * (CARD_H + m.gap); ys.push(y, y + CARD_H); }
-  const top = m.y0 - m.bleed - 1, left = m.x0 - m.bleed - 1;
+  // Hasta dónde llegan: las largas sin sangrado tocan la carta; si hay sangrado se quedan 0,5 mm antes.
+  const largas = m.marks === 'largas';
+  const sep = largas ? (m.bleed > 0 ? 0.5 : 0) : 1;
+  const top = m.y0 - m.bleed - sep, left = m.x0 - m.bleed - sep;
+  const ini = largas ? 0 : 1;                // las largas salen del mismo borde de la hoja
   const linea = (x1, y1, x2, y2) => page.drawLine({
-    start: { x: mm(x1), y: mm(PAGE_H - y1) }, end: { x: mm(x2), y: mm(PAGE_H - y2) }, thickness: 0.3, color: negro,
+    start: { x: mm(x1), y: mm(PAGE_H - y1) }, end: { x: mm(x2), y: mm(PAGE_H - y2) },
+    thickness: largas ? 0.4 : 0.3, color: negro,
   });
-  for (const x of new Set(xs)) {
-    if (top > 1.5) { linea(x, 1, x, top); linea(x, PAGE_H - top, x, PAGE_H - 1); }
+  for (const x of new Set(xs.map(v => +v.toFixed(3)))) {
+    if (top > ini + 0.5) { linea(x, ini, x, top); linea(x, PAGE_H - top, x, PAGE_H - ini); }
   }
-  for (const y of new Set(ys)) {
-    if (left > 1) { linea(0.5, y, left, y); linea(PAGE_W - left, y, PAGE_W - 0.5, y); }
+  for (const y of new Set(ys.map(v => +v.toFixed(3)))) {
+    if (left > ini + 0.5) { linea(ini, y, left, y); linea(PAGE_W - left, y, PAGE_W - ini, y); }
   }
 }
 
@@ -515,23 +622,35 @@ function dibujarReverso(page, m, col, row, estilo) {
   }
 }
 
+// Cada hueco de la hoja: { front: url, back: url | null }.
+// back solo se rellena con la trasera de las cartas de doble cara en el modo «reverso».
 function hojas(opt) {
   const grupos = MAZOS.map(m => {
-    const urls = [];
+    const items = [];
     for (const e of m.entradas) {
-      if (e.error) continue;
+      if (e.error || !e.cands.length) continue;
       const cs = caras(elegida(e));
       for (let i = 0; i < e.qty; i++) {
-        urls.push(cs[0].png);
-        if (opt.dobleCara) for (const extra of cs.slice(1)) urls.push(extra.png);
+        if (cs.length > 1 && opt.dobleCara === 'reverso') {
+          items.push({ front: cs[0].png, back: cs[1].png });
+        } else {
+          items.push({ front: cs[0].png, back: null });
+          if (opt.dobleCara === 'aparte') for (const extra of cs.slice(1)) items.push({ front: extra.png, back: null });
+        }
       }
     }
-    return urls;
+    return items;
   });
   const listas = opt.hojaNueva ? grupos : [grupos.flat()];
   const out = [];
-  for (const urls of listas) for (let i = 0; i < urls.length; i += 9) out.push(urls.slice(i, i + 9));
+  for (const items of listas) for (let i = 0; i < items.length; i += 9) out.push(items.slice(i, i + 9));
   return out;
+}
+
+// Dónde cae en la página de reversos la carta del hueco i del frente.
+function posReverso(i, volteo) {
+  const col = i % COLS, row = Math.floor(i / COLS);
+  return volteo === 'corto' ? { col, row: ROWS - 1 - row } : { col: COLS - 1 - col, row };
 }
 
 async function generarPdf() {
@@ -539,32 +658,50 @@ async function generarPdf() {
   const m = montaje(opt.preset);
   const { PDFDocument } = PDFLib;
   const sheets = hojas(opt);
-  const unicas = [...new Set(sheets.flat())];
-  if (!unicas.length) { alert('No hay cartas para imprimir.'); return; }
+  if (!sheets.length) { alert('No hay cartas para imprimir.'); return; }
+  if (opt.reverso === 'imagen' && !REVERSO_PROPIO) { alert('Elige primero la imagen del reverso.'); return; }
+  const girar = opt.volteo === 'corto';
+  // imágenes a preparar: frentes normales; traseras y reverso propio giradas si toca
+  const tareas = new Map();
+  const clave = (url, rot) => (rot ? 'r:' : 'n:') + url;
+  for (const s of sheets) for (const it of s) {
+    tareas.set(clave(it.front, false), [it.front, false]);
+    if (it.back) tareas.set(clave(it.back, girar), [it.back, girar]);
+  }
+  if (opt.reverso === 'imagen') tareas.set('propio', [REVERSO_PROPIO, girar]);
   $('btnPdf').disabled = true;
   $('descarga').textContent = '';
   try {
     const doc = await PDFDocument.create();
     doc.setTitle('Crea tu proxy');
     const imgs = new Map();
-    for (let i = 0; i < unicas.length; i++) {
-      progreso('progresoPdf', i / unicas.length, `Preparando imágenes… (${i + 1}/${unicas.length})`);
-      imgs.set(unicas[i], await doc.embedJpg(await jpegConSangrado(unicas[i], m.bleed)));
+    let n = 0;
+    for (const [k, [url, rot]] of tareas) {
+      progreso('progresoPdf', n / tareas.size, `Preparando imágenes… (${++n}/${tareas.size})`);
+      imgs.set(k, await doc.embedJpg(await jpegConSangrado(url, m.bleed, rot)));
     }
+    const dibujar = (page, img, col, row) => {
+      const { x, y } = hueco(m, col, row);
+      page.drawImage(img, rectPdf(x - m.bleed, y - m.bleed, CARD_W + 2 * m.bleed, CARD_H + 2 * m.bleed));
+    };
+    const marcas = m.marks !== 'ninguna';
+    const dobles = conReversos(sheets, opt);
     sheets.forEach((sheet, s) => {
       progreso('progresoPdf', 1, `Montando hoja ${s + 1}/${sheets.length}…`);
       const front = doc.addPage([mm(PAGE_W), mm(PAGE_H)]);
-      sheet.forEach((url, i) => {
-        const { x, y } = hueco(m, i % COLS, Math.floor(i / COLS));
-        front.drawImage(imgs.get(url), rectPdf(x - m.bleed, y - m.bleed, CARD_W + 2 * m.bleed, CARD_H + 2 * m.bleed));
+      sheet.forEach((it, i) => dibujar(front, imgs.get(clave(it.front, false)), i % COLS, Math.floor(i / COLS)));
+      if (marcas) marcasCorte(front, m);
+      if (!dobles) return;
+      // Página de reversos con el mismo montaje. Al imprimir a doble cara la hoja se voltea,
+      // así que cada reverso va en la posición espejada (ver posReverso).
+      const back = doc.addPage([mm(PAGE_W), mm(PAGE_H)]);
+      sheet.forEach((it, i) => {
+        const { col, row } = posReverso(i, opt.volteo);
+        if (it.back) dibujar(back, imgs.get(clave(it.back, girar)), col, row);
+        else if (opt.reverso === 'imagen') dibujar(back, imgs.get('propio'), col, row);
+        else if (opt.reverso !== 'ninguno') dibujarReverso(back, m, col, row, opt.reverso);
       });
-      if (m.marks) marcasCorte(front, m);
-      if (opt.reverso !== 'ninguno') {
-        const back = doc.addPage([mm(PAGE_W), mm(PAGE_H)]);
-        // dúplex por el borde largo: la columna izquierda del frente cae a la derecha
-        sheet.forEach((_, i) => dibujarReverso(back, m, COLS - 1 - (i % COLS), Math.floor(i / COLS), opt.reverso));
-        if (m.marks) marcasCorte(back, m);
-      }
+      if (marcas) marcasCorte(back, m);
     });
     progreso('progresoPdf', 1, 'Guardando PDF…');
     const bytes = await doc.save();
@@ -587,6 +724,17 @@ async function generarPdf() {
 
 $('btnBuscar').addEventListener('click', buscar);
 $('btnPdf').addEventListener('click', generarPdf);
-for (const id of ['optReverso', 'optHojaNueva', 'optDobleCara']) {
-  $(id).addEventListener('change', () => { if (!$('resultado').hidden) pintarResumen(); });
+$('galCerrar').addEventListener('click', () => $('galeria').close());
+$('galMas').addEventListener('click', masVersiones);
+$('optReversoImg').addEventListener('change', ev => cargarReversoPropio(ev.target.files[0]));
+
+function alCambiarOpciones() {
+  $('personal').hidden = $('optPreset').value !== 'personal';
+  $('reversoPropio').hidden = $('optReverso').value !== 'imagen';
+  pintarNotaCorte();
+  if (!$('resultado').hidden) pintarResumen();
 }
+for (const id of ['optPreset', 'optReverso', 'optDobleCara', 'optVolteo', 'optHojaNueva', 'optBleed', 'optGap', 'optMarcas']) {
+  $(id).addEventListener('change', alCambiarOpciones);
+}
+alCambiarOpciones();
