@@ -20,19 +20,35 @@ const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------------- Scryfall ---------------- */
-let ultimaLlamada = 0;
-async function sf(url) {
-  for (let intento = 0; intento < 6; intento++) {
-    const espera = ultimaLlamada + 120 - Date.now();
+// Límites de Scryfall: search/named/random/collection 2 por segundo; el resto 10 por segundo.
+// Si se superan responde 429 (sin cabeceras CORS, así que fetch falla) y bloquea 30 s.
+const ultima = { lenta: 0, rapida: 0 };
+let alFrenar = null;
+const esLenta = url => /\/cards\/(search|named|random|collection)/.test(url);
+
+async function sf(url, init = {}) {
+  const tipo = esLenta(url) ? 'lenta' : 'rapida';
+  const hueco = tipo === 'lenta' ? 550 : 120;
+  for (let intento = 0; intento < 4; intento++) {
+    const espera = ultima[tipo] + hueco - Date.now();
     if (espera > 0) await sleep(espera);
-    ultimaLlamada = Date.now();
-    const r = await fetch(url, { headers: { Accept: 'application/json' } });
-    if (r.status === 429) { await sleep(1500 * (intento + 1)); continue; }
+    ultima[tipo] = Date.now();
+    let r = null;
+    try {
+      r = await fetch(url, { ...init, headers: { Accept: 'application/json', ...(init.headers || {}) } });
+    } catch (err) {
+      r = null;
+    }
+    if (!r || r.status === 429) {
+      if (alFrenar) alFrenar();
+      await sleep(31000);
+      continue;
+    }
     if (r.status === 404) return null;
     if (!r.ok) throw new Error(`Scryfall respondió ${r.status}`);
     return r.json();
   }
-  throw new Error('Scryfall está limitando las peticiones; inténtalo en un minuto.');
+  throw new Error('Scryfall no responde; inténtalo de nuevo en unos minutos.');
 }
 
 const qs = obj => new URLSearchParams(obj).toString();
@@ -73,18 +89,67 @@ async function buscarOracle(nombre) {
 
 const oracleDe = c => c.oracle_id || (c.card_faces && c.card_faces[0].oracle_id);
 
-async function impresiones(oracleId, soloIngles) {
-  const lang = soloIngles ? 'lang:en' : '(lang:es or lang:en)';
+async function todasLasPaginas(q, maxPag) {
   let url = `${API}/cards/search?${qs({
-    q: `oracleid:${oracleId} ${lang}`, include_multilingual: 'true',
-    unique: 'prints', order: 'released', dir: 'desc',
+    q, include_multilingual: 'true', unique: 'prints', order: 'released', dir: 'desc',
   })}`;
   const out = [];
-  for (let pag = 0; url && pag < 4; pag++) {
+  for (let pag = 0; url && pag < maxPag; pag++) {
     const r = await sf(url);
     if (!r) break;
     out.push(...r.data);
     url = r.has_more ? r.next_page : null;
+  }
+  return out;
+}
+
+// Todas las impresiones de muchas cartas a la vez: 20 cartas por búsqueda.
+// bases: Map oracle_id -> carta. Devuelve Map oracle_id -> [impresiones].
+async function impresionesDe(bases, quiereEs, avance) {
+  const lang = quiereEs ? '(lang:es or lang:en)' : 'lang:en';
+  const porOracle = new Map([...bases.keys()].map(k => [k, []]));
+  const meter = cartas => {
+    for (const c of cartas) {
+      const k = oracleDe(c);
+      if (porOracle.has(k)) porOracle.get(k).push(c);
+    }
+  };
+  const basicas = [], resto = [];
+  for (const [oid, c] of bases) (/\bBasic\b/.test(c.type_line || '') ? basicas : resto).push(oid);
+  const grupos = [];
+  for (let i = 0; i < resto.length; i += 20) grupos.push({ ids: resto.slice(i, i + 20), max: 15 });
+  for (const oid of basicas) grupos.push({ ids: [oid], max: 2 });   // las básicas tienen cientos: bastan las recientes
+  const consulta = (ids, extra) => `(${ids.map(id => `oracleid:${id}`).join(' or ')}) ${extra} game:paper ${lang}`;
+
+  for (let i = 0; i < grupos.length; i++) {
+    avance(i, grupos.length);
+    meter(await todasLasPaginas(consulta(grupos[i].ids, 'is:hires'), grupos[i].max));
+  }
+  // Cartas sin ninguna imagen en alta resolución: segunda pasada sin ese filtro.
+  const sinAlta = [...porOracle].filter(([, v]) => !v.length).map(([k]) => k);
+  for (let i = 0; i < sinAlta.length; i += 20) {
+    meter(await todasLasPaginas(consulta(sinAlta.slice(i, i + 20), ''), 4));
+  }
+  return porOracle;
+}
+
+// Resuelve muchos nombres o set+número a la vez (75 por petición).
+async function coleccion(peticiones) {
+  const out = new Array(peticiones.length).fill(null);
+  for (let i = 0; i < peticiones.length; i += 75) {
+    const trozo = peticiones.slice(i, i + 75);
+    const r = await sf(`${API}/cards/collection`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ identifiers: trozo.map(p => p.ident) }),
+    });
+    const data = (r && r.data) || [];
+    trozo.forEach((p, k) => {
+      const id = p.ident;
+      out[i + k] = data.find(c => id.set
+        ? c.set === id.set && c.collector_number === id.collector_number && nivelCoincidencia(c, p.nombre) > 0
+        : nivelCoincidencia(c, id.name) > 0) || null;
+    });
   }
   return out;
 }
@@ -112,6 +177,7 @@ function puntos(c, e, quiereEs) {
   if (c.full_art) s -= 20;
   if ((c.promo_types || []).some(p => ['surgefoil', 'galaxyfoil', 'textured', 'doublerainbow', 'poster'].includes(p))) s -= 10;
   if (['future', '1993', '1997'].includes(c.frame)) s -= 10;
+  if ((c.promo_types || []).some(p => ['prerelease', 'datestamped'].includes(p))) s -= 5;   // sello con fecha
   return s;
 }
 
@@ -182,53 +248,78 @@ function progreso(id, frac, texto) {
   box.querySelector('p').textContent = texto;
 }
 
-async function resolver(e, opt, cacheNombres) {
-  let base = null;
-  if (e.exacta) {
-    base = await sf(`${API}/cards/${e.prefSet}/${encodeURIComponent(e.prefNum)}/${e.lang}`);
-    if (!base) e.aviso = `No existe ${e.prefSet.toUpperCase()} #${e.prefNum} en «${e.lang}»; elegí otra impresión.`;
-  } else if (e.prefSet && e.prefNum) {
-    base = await sf(`${API}/cards/${e.prefSet}/${encodeURIComponent(e.prefNum)}`);
-    if (base && !nivelCoincidencia(base, e.nombre)) base = null;   // set/número que no cuadra con el nombre
-  }
-  const clave = e.nombre.toLowerCase();
-  if (!base) {
-    if (!cacheNombres.has(clave)) cacheNombres.set(clave, await buscarOracle(e.nombre));
-    base = cacheNombres.get(clave);
-  }
-  if (!base) { e.error = 'No la encuentro en Scryfall'; return; }
-  const oid = oracleDe(base);
-  const kc = `prints:${oid}:${opt.quiereEs}`;
-  if (!cacheNombres.has(kc)) cacheNombres.set(kc, await impresiones(oid, !opt.quiereEs));
-  let cands = ordenar(cacheNombres.get(kc), e, opt.quiereEs);
-  if (e.exacta && base.set === e.prefSet && valida(base)) {
-    cands = [base, ...cands.filter(c => c.id !== base.id)];
-  }
-  if (!cands.length) { e.error = 'No hay ninguna imagen utilizable'; return; }
-  e.cands = cands;
-  e.elegida = 0;
-}
+const NO_ENCONTRADA = 'No la encuentro en Scryfall';
 
 async function buscar() {
   const opt = opciones();
   MAZOS = leerLista($('lista').value);
-  const total = MAZOS.reduce((n, m) => n + m.entradas.length, 0);
-  if (!total) { alert('Pega primero una lista de cartas.'); return; }
+  const entradas = MAZOS.flatMap(m => m.entradas);
+  if (!entradas.length) { alert('Pega primero una lista de cartas.'); return; }
   $('btnBuscar').disabled = true;
   $('resultado').hidden = true; $('pdf').hidden = true; $('descarga').textContent = '';
-  const cache = new Map();
-  let hechas = 0;
+  let fase = '';
+  alFrenar = () => progreso('progreso', 0.5, `${fase} Scryfall nos ha pedido ir más despacio: espero 30 segundos y sigo…`);
   try {
-    for (const m of MAZOS) {
-      for (const e of m.entradas) {
-        progreso('progreso', hechas / total, `Buscando ${e.nombre}… (${hechas + 1}/${total})`);
-        try { await resolver(e, opt, cache); } catch (err) { e.error = err.message; }
-        hechas++;
-      }
+    // 1) Impresiones exactas (set | número | idioma)
+    fase = 'Buscando impresiones exactas…';
+    for (const e of entradas.filter(x => x.exacta)) {
+      progreso('progreso', 0.05, fase);
+      e.base = await sf(`${API}/cards/${e.prefSet}/${encodeURIComponent(e.prefNum)}/${e.lang}`);
+      if (!e.base) e.aviso = `No existe ${e.prefSet.toUpperCase()} #${e.prefNum} en «${e.lang}»; elegí otra impresión.`;
     }
-    progreso('progreso', 1, `Listo: ${total} líneas procesadas.`);
+
+    // 2) El resto, por lotes (nombre en inglés o set+número)
+    fase = 'Identificando cartas…';
+    progreso('progreso', 0.1, fase);
+    const pendientes = entradas.filter(e => !e.base);
+    const peticiones = [];
+    const porClave = new Map();
+    for (const e of pendientes) {
+      const ident = e.prefSet && e.prefNum
+        ? { set: e.prefSet, collector_number: e.prefNum }
+        : { name: e.nombre };
+      const clave = JSON.stringify(ident) + '|' + norm(e.nombre);
+      e.clave = clave;
+      if (!porClave.has(clave)) { porClave.set(clave, peticiones.length); peticiones.push({ ident, nombre: e.nombre }); }
+    }
+    const encontradas = await coleccion(peticiones);
+
+    // 3) Lo que no salió (nombres en español, set/número que no cuadra…) carta a carta
+    const porNombre = new Map();
+    const sueltas = pendientes.filter(e => !encontradas[porClave.get(e.clave)]);
+    let k = 0;
+    for (const e of sueltas) {
+      const n = norm(e.nombre);
+      fase = `Buscando «${e.nombre}» (${++k}/${sueltas.length})…`;
+      progreso('progreso', 0.15 + 0.25 * k / sueltas.length, fase);
+      if (!porNombre.has(n)) porNombre.set(n, await buscarOracle(e.nombre));
+    }
+    for (const e of pendientes) e.base = encontradas[porClave.get(e.clave)] || porNombre.get(norm(e.nombre)) || null;
+
+    // 4) Todas las impresiones de todas las cartas, por lotes
+    const bases = new Map();
+    for (const e of entradas) if (e.base) bases.set(oracleDe(e.base), e.base);
+    const prints = await impresionesDe(bases, opt.quiereEs, (i, n) => {
+      fase = `Buscando ediciones (${i + 1}/${n})…`;
+      progreso('progreso', 0.4 + 0.6 * i / n, fase);
+    });
+
+    // 5) Elegir la mejor de cada una
+    for (const e of entradas) {
+      if (!e.base) { e.error = NO_ENCONTRADA; continue; }
+      let cands = ordenar(prints.get(oracleDe(e.base)) || [], e, opt.quiereEs);
+      if (e.exacta && valida(e.base)) cands = [e.base, ...cands.filter(c => c.id !== e.base.id)];
+      if (!cands.length && valida(e.base)) cands = [e.base];
+      if (!cands.length) { e.error = 'No hay ninguna imagen utilizable'; continue; }
+      e.cands = cands;
+      e.elegida = 0;
+    }
+    progreso('progreso', 1, `Listo: ${entradas.length} líneas procesadas.`);
     pintar();
+  } catch (err) {
+    progreso('progreso', 0, 'Error: ' + err.message);
   } finally {
+    alFrenar = null;
     $('btnBuscar').disabled = false;
   }
 }
@@ -286,7 +377,9 @@ function pintar() {
         div.classList.add('error');
         div.innerHTML = `<div class="imgs"><img alt=""></div><div class="nombre"></div>`;
         div.querySelector('.nombre').textContent = `${e.qty} × ${e.nombre}: ${e.error}`;
-        avisos.push(['err', `No encontrada: «${e.nombre}». Revisa cómo está escrito.`]);
+        avisos.push(['err', e.error === NO_ENCONTRADA
+          ? `No encontrada: «${e.nombre}». Revisa cómo está escrito.`
+          : `${e.nombre}: ${e.error}`]);
         rej.appendChild(div);
         continue;
       }
