@@ -1,29 +1,31 @@
 # Graph Report - Crea_tu_proxy  (2026-12-15)
 
 ## Corpus Check
-- 7 files · ~10,670 words
+- 8 files · ~11,184 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 2)
 
 ## Summary
-- 99 nodes · 210 edges · 9 communities (7 shown, 2 thin omitted)
+- 104 nodes · 220 edges · 11 communities (10 shown, 1 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 5 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7e42c4eb`
+- Built from commit: `30f5ba71`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- buscar
+- sf
 - generar_pdf.py
 - app.js
 - Crea tu proxy
 - pintar
 - descargar_reversos.py
-- jpegConSangrado
+- buscar
 - dibujarReverso
+- masVersiones
+- coleccion
 - CLAUDE.md
 
 ## God Nodes (most connected - your core abstractions)
@@ -39,55 +41,64 @@
 10. `Crea tu proxy` - 7 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `valida()` --calls--> `caras()`  [EXTRACTED]
-  docs/app.js → docs/app.js  _Bridges community 0 → community 4_
-- `buscar()` --calls--> `opciones()`  [EXTRACTED]
-  docs/app.js → docs/app.js  _Bridges community 2 → community 0_
-- `generarPdf()` --calls--> `opciones()`  [EXTRACTED]
-  docs/app.js → docs/app.js  _Bridges community 2 → community 7_
-- `pintarResumen()` --calls--> `opciones()`  [EXTRACTED]
-  docs/app.js → docs/app.js  _Bridges community 2 → community 4_
-- `generarPdf()` --calls--> `progreso()`  [EXTRACTED]
-  docs/app.js → docs/app.js  _Bridges community 0 → community 7_
+- `buscar()` --calls--> `sf()`  [EXTRACTED]
+  docs/app.js → docs/app.js  _Bridges community 0 → community 6_
+- `coleccion()` --calls--> `sf()`  [EXTRACTED]
+  docs/app.js → docs/app.js  _Bridges community 0 → community 9_
+- `buscar()` --calls--> `norm()`  [EXTRACTED]
+  docs/app.js → docs/app.js  _Bridges community 9 → community 6_
+- `masVersiones()` --calls--> `oracleDe()`  [EXTRACTED]
+  docs/app.js → docs/app.js  _Bridges community 6 → community 8_
+- `masVersiones()` --calls--> `todasLasPaginas()`  [EXTRACTED]
+  docs/app.js → docs/app.js  _Bridges community 0 → community 8_
 
 ## Import Cycles
 - None detected.
 
-## Communities (9 total, 2 thin omitted)
+## Communities (11 total, 1 thin omitted)
 
-### Community 0 - "buscar"
-Cohesion: 0.17
-Nodes (19): buscar(), buscarOracle(), coleccion(), esLenta(), impresionesDe(), leerLista(), masVersiones(), mejorCoincidencia() (+11 more)
+### Community 0 - "sf"
+Cohesion: 0.33
+Nodes (7): buscarOracle(), esLenta(), mejorCoincidencia(), qs(), sf(), sleep(), todasLasPaginas()
 
 ### Community 1 - "generar_pdf.py"
-Cohesion: 0.21
+Cohesion: 0.20
 Nodes (13): card_json(), card_with_bleed(), cut_xs(), cut_ys(), draw_back(), draw_cut_marks(), faces_for(), get() (+5 more)
 
 ### Community 2 - "app.js"
-Cohesion: 0.18
-Nodes (13): alCambiarOpciones(), cargarCatalogo(), conReversos(), elegirArte(), limitar(), MALOS_SETS, MAZOS, montaje() (+5 more)
+Cohesion: 0.24
+Nodes (10): alCambiarOpciones(), cargarCatalogo(), elegirArte(), limitar(), MALOS_SETS, MAZOS, opciones(), pintarNotaCorte() (+2 more)
 
 ### Community 3 - "Crea tu proxy"
 Cohesion: 0.18
 Nodes (10): Crea tu proxy, Créditos, Cómo elige la impresión, Formato del PDF (preset «Imprenta»), Grafo del código (graphify), Opciones, Probarla en tu ordenador, Publicarla con GitHub Pages (+2 more)
 
 ### Community 4 - "pintar"
-Cohesion: 0.39
-Nodes (8): abrirGaleria(), caras(), elegida(), etiqueta(), hojas(), pintar(), pintarGaleria(), pintarResumen()
+Cohesion: 0.33
+Nodes (9): abrirGaleria(), caras(), conReversos(), elegida(), etiqueta(), hojas(), pintar(), pintarGaleria() (+1 more)
 
 ### Community 5 - "descargar_reversos.py"
-Cohesion: 0.24
-Nodes (4): info(), main(), pedir(), recortar()
+Cohesion: 0.21
+Nodes (6): info(), main(), pedir(), recortar(), main(), recortar()
+
+### Community 6 - "buscar"
+Cohesion: 0.50
+Nodes (5): buscar(), impresionesDe(), leerLista(), oracleDe(), progreso()
 
 ### Community 7 - "dibujarReverso"
-Cohesion: 0.50
-Nodes (9): dibujarMarcoArte(), dibujarReverso(), generarPdf(), hueco(), marcasCorte(), mm(), rectPdf(), rectRedondo() (+1 more)
+Cohesion: 0.28
+Nodes (13): cargarImagen(), dibujarMarcoArte(), dibujarReverso(), generarPdf(), hueco(), jpegConSangrado(), marcasCorte(), mm() (+5 more)
+
+### Community 8 - "masVersiones"
+Cohesion: 0.67
+Nodes (4): masVersiones(), ordenar(), puntos(), valida()
+
+### Community 9 - "coleccion"
+Cohesion: 0.67
+Nodes (3): coleccion(), nivelCoincidencia(), norm()
 
 ## Knowledge Gaps
-- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
-_Questions this graph is uniquely positioned to answer:_
-
-- **Why does `generarPdf()` connect `dibujarReverso` to `buscar`, `app.js`, `pintar`, `jpegConSangrado`?**
-  _High betweenness centrality (0.007) - this node is a cross-community bridge._
+_Not enough signal to generate questions. This usually means the corpus has no AMBIGUOUS edges, no bridge nodes, no INFERRED relationships, and all communities are tightly cohesive. Add more files or run with --mode deep to extract richer edges._

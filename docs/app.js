@@ -557,10 +557,13 @@ function elegirArte(obra) {
   REVERSO_ARTE = obra;
   [...$('revRejilla').children].forEach((b, i) => b.classList.toggle('sel', CATALOGO[i] === obra));
   const c = $('revCredito');
-  c.textContent = `«${obra.titulo}», ${obra.autor} (${obra.anio}). ${obra.licencia}. Fuente: `;
-  const a = document.createElement('a');
-  a.href = obra.fuente; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Wikimedia Commons';
-  c.appendChild(a);
+  c.textContent = `«${obra.titulo}», ${obra.autor} (${obra.anio}). ${obra.licencia}.`;
+  if (obra.fuente) {
+    c.append(' Fuente: ');
+    const a = document.createElement('a');
+    a.href = obra.fuente; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Wikimedia Commons';
+    c.appendChild(a);
+  }
 }
 
 // Borde negro de 3 mm (más el sangrado) y marco dorado encima de un reverso de imagen.

@@ -3,6 +3,8 @@ cli/cache/
 salida/
 *.pdf
 __pycache__/
+# originales de los reversos propios (se suben ya recortados en docs/reversos/)
+reversos_nuevos/
 # graphify: se suben graph.json, graph.html y GRAPH_REPORT.md; la caché y el estado local no
 graphify-out/cache/
 graphify-out/.graphify_root

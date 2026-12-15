@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "docs/app.js": {
-    "mtime": 1797347786.6059844,
-    "seen": 1797347852.04975,
-    "ast_hash": "87877eaa05c3a4ba31920ad0b75d0561",
+    "mtime": 1797349261.2232752,
+    "seen": 1797349286.4859035,
+    "ast_hash": "d737c6a8c981cddee63f3e9258cab2ff",
     "semantic_hash": ""
   },
   "docs/style.css": {
@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "docs/index.html": {
-    "mtime": 1797347786.4073646,
-    "seen": 1797347852.049756,
-    "ast_hash": "80ff5485f4411d0b4c6425c23e89acdf",
+    "mtime": 1797349261.3169832,
+    "seen": 1797349286.4859092,
+    "ast_hash": "7e42e356e21339db1d06ee3f54bcb3f1",
     "semantic_hash": ""
   },
   "ejemplos/01_frodo_sam.txt": {
@@ -225,6 +225,12 @@
     "mtime": 1797347683.3175411,
     "seen": 1797347852.0497808,
     "ast_hash": "6caf29e9ae63f5a7bcc690d339c7b21b",
+    "semantic_hash": ""
+  },
+  "cli/importar_reversos.py": {
+    "mtime": 1797349252.3953056,
+    "seen": 1797349286.4859016,
+    "ast_hash": "2b45917f7257544e09d98ef81c430edf",
     "semantic_hash": ""
   }
 }
