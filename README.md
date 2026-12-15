@@ -62,34 +62,6 @@ En la imprenta, pide como «páginas totales» el número que muestra la web (fr
 
 El formato «Cartas juntas» no lleva sangrado y sirve para imprimir y recortar en casa.
 
-## Grafo del código (graphify)
-
-El proyecto usa [graphify](https://github.com/safishamsi/graphify) para tener un grafo de conocimiento del código en `graphify-out/`:
-
-- `graphify-out/graph.html`: el grafo interactivo. Ábrelo en el navegador.
-- `graphify-out/GRAPH_REPORT.md`: un resumen de la arquitectura.
-- `CLAUDE.md`: las reglas para que Claude Code consulte el grafo antes de leer archivos.
-
-Para instalarlo:
-
-```powershell
-py -m pip install --user graphifyy
-```
-
-```powershell
-graphify install --platform claude
-```
-
-```powershell
-graphify claude install
-```
-
-Después de cambiar el código, actualiza el grafo (se hace en local, sin gastar llamadas a ninguna IA):
-
-```powershell
-graphify update .
-```
-
 ## Versión en Python (línea de comandos)
 
 `cli/generar_pdf.py` genera el mismo montaje a partir de listas con impresiones exactas (`cantidad | nombre | set | número | idioma`). Necesita `requests`, `Pillow`, `numpy` y `pymupdf`.
