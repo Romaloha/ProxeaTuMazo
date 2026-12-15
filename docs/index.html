@@ -10,7 +10,11 @@
 <body>
 <header>
   <h1>Crea tu proxy</h1>
-  <p class="sub">Pega tu lista de Magic (en español o en inglés) y te preparo un PDF listo para imprimir: A4, 9 cartas por hoja y en alta resolución.</p>
+  <p class="sub" id="subtitulo">Pega tu lista de Magic (en español o en inglés) y te preparo un PDF listo para imprimir: A4, 9 cartas por hoja y en alta resolución.</p>
+  <nav class="pestanas" role="radiogroup" aria-label="Juego">
+    <label><input type="radio" name="juego" value="mtg" checked><span>Magic: The Gathering</span></label>
+    <label><input type="radio" name="juego" value="rb"><span>Riftbound</span></label>
+  </nav>
 </header>
 
 <main>
@@ -22,7 +26,17 @@
 4 Bosque
 1 Swords to Plowshares (FRC) 37
 1 | Arcane Signet | frc | 20 | es"></textarea>
-    <details class="ayuda">
+    <details class="ayuda" id="ayudaRb" hidden>
+      <summary>Formatos que entiende (Riftbound)</summary>
+      <ul>
+        <li><code>1 Jinx, Loose Cannon</code>, <code>1 Jinx - Loose Cannon</code> o <code>3x Get Excited!</code>: el nombre en inglés. Riftbound no se imprime en español, así que todas salen en inglés.</li>
+        <li><code>1 OGN-251</code> u <code>1 Jinx, Loose Cannon (OGN) 251</code>: una edición concreta (sale primero esa).</li>
+        <li><code># Nombre del mazo</code>: empieza un mazo nuevo. Se ignoran cabeceras como «Legend», «Champion», «Main Deck», «Battlefields», «Runes» o «Sideboard».</li>
+        <li>Los campos de batalla, que son horizontales, se giran para que quepan en el hueco de una carta.</li>
+        <li>Cartas e imágenes de <a href="https://riftcodex.com" target="_blank" rel="noopener">Riftcodex</a>.</li>
+      </ul>
+    </details>
+    <details class="ayuda" id="ayudaMtg">
       <summary>Formatos que entiende</summary>
       <ul>
         <li><code>1 Sol Ring</code>, <code>1x Sol Ring</code> o <code>Sol Ring</code>: el nombre en inglés o en español.</li>
@@ -34,7 +48,7 @@
     </details>
 
     <div class="opciones">
-      <label>Idioma
+      <label id="idiomaLbl">Idioma
         <select id="optIdioma">
           <option value="es">Español si hay en alta resolución; si no, inglés</option>
           <option value="en">Solo inglés</option>
@@ -57,7 +71,7 @@
           <option value="ninguno">Sin reversos (solo frentes)</option>
         </select>
       </label>
-      <label>Cartas de doble cara
+      <label id="dobleCaraLbl">Cartas de doble cara
         <select id="optDobleCara">
           <option value="reverso">Trasera en el reverso de la misma carta, como la original</option>
           <option value="aparte">Trasera como carta aparte (para enfundar juntas)</option>
@@ -131,7 +145,7 @@
 </dialog>
 
 <footer>
-  Imágenes y datos de <a href="https://scryfall.com" target="_blank" rel="noopener">Scryfall</a>. Proxies solo para uso personal en partidas caseras: no se pueden vender ni usar en torneos. Magic: The Gathering es una marca de Wizards of the Coast.
+  Imágenes y datos de <a href="https://scryfall.com" target="_blank" rel="noopener">Scryfall</a> (Magic) y <a href="https://riftcodex.com" target="_blank" rel="noopener">Riftcodex</a> (Riftbound). Proxies solo para uso personal en partidas caseras: no se pueden vender ni usar en torneos. Magic: The Gathering es una marca de Wizards of the Coast; Riftbound y League of Legends son marcas de Riot Games. Este proyecto no está afiliado a ninguna de las dos.
 </footer>
 <script src="app.js"></script>
 </body>

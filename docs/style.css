@@ -39,6 +39,15 @@ textarea {
   font: 14px/1.5 ui-monospace, Consolas, monospace;
   resize: vertical;
 }
+.pestanas { display: flex; gap: 4px; margin-top: 18px; border-bottom: 1px solid var(--line); }
+.pestanas label { cursor: pointer; }
+.pestanas input { position: absolute; opacity: 0; pointer-events: none; }
+.pestanas span { display: block; padding: 10px 18px; border: 1px solid transparent; border-bottom: none;
+  border-radius: 8px 8px 0 0; color: var(--muted); font-weight: 600; margin-bottom: -1px; }
+.pestanas label:hover span { color: var(--text); }
+.pestanas input:checked + span { color: var(--accent); background: var(--panel);
+  border-color: var(--line); border-bottom: 1px solid var(--panel); }
+.pestanas input:focus-visible + span { outline: 2px solid currentColor; outline-offset: -4px; }
 .ayuda { margin: 10px 0; color: var(--muted); }
 .ayuda summary { cursor: pointer; }
 .ayuda code { color: var(--text); }

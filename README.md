@@ -41,6 +41,17 @@ Después abre http://localhost:8000
 
 En *Settings → Pages*, elige *Deploy from a branch*, la rama `main` y la carpeta `/docs`. Cada vez que subas cambios a `docs/` la web se actualiza sola.
 
+## Riftbound (League of Legends)
+
+La web tiene dos pestañas: **Magic: The Gathering** y **Riftbound**. La dirección `…/ProxeaTuMazo/#riftbound` abre directamente la de Riftbound, y cada pestaña guarda su propia lista.
+
+- Las cartas y sus imágenes salen de [Riftcodex](https://riftcodex.com), una API abierta y no oficial. Al buscar, la web descarga el catálogo entero (unas 1450 cartas, en un par de segundos) y busca los nombres en él.
+- Riftbound solo se publica en inglés, chino y francés, así que las cartas salen en inglés.
+- Entiende `1 Jinx, Loose Cannon`, `1 Jinx - Loose Cannon`, `3x Get Excited!` y códigos como `1 OGN-251` o `1 OGN-030a`. Ignora cabeceras como «Legend», «Champion», «Main Deck», «Battlefields» o «Runes».
+- Por defecto elige la versión normal de la edición principal. Las promos, el arte alternativo, las firmadas, las sobrenumeradas y las metálicas quedan en el selector y en «Ver N versiones».
+- Los campos de batalla son horizontales y se giran 90° para que quepan en el hueco de una carta. Lo mismo pasa con cualquier carta horizontal de Magic.
+- El servidor de imágenes de Riot no permite usarlas desde otra web, así que se piden a través de [wsrv.nl](https://wsrv.nl), un proxy de imágenes abierto. Las imágenes son de 744 × 1039 px, unos 300 ppp a 63 × 88 mm.
+
 ## Cómo elige la impresión
 
 1. **Nitidez**: solo imágenes `highres_scan`. Si una carta no existe en alta resolución, usa la mejor en baja y te avisa. Nunca usa imágenes de relleno («Localized Image Not Available»).
@@ -82,4 +93,4 @@ Reversos de arte: obras en dominio público descargadas de [Wikimedia Commons](h
 
 Diseños propios de reverso (generados para el proyecto): guarda las imágenes en `reversos_nuevos/` como `back_01.png`, `back_02.png`… y ejecuta `py cli/importar_reversos.py`. Las recorta a 63 × 88 mm, crea la miniatura y las añade al principio de la galería con el título de la lista `TITULOS` del script. Con estos diseños el marco dorado se desactiva solo, porque ya traen el suyo. El reverso «Proxy · Playtest Copy» es una imagen de la comunidad proxy, de autor desconocido: solo para uso personal.
 
-Datos e imágenes de cartas: [Scryfall API](https://scryfall.com/docs/api). PDF en el navegador: [pdf-lib](https://pdf-lib.js.org). Magic: The Gathering es una marca de Wizards of the Coast; este proyecto no está afiliado a Wizards.
+Datos e imágenes de cartas: [Scryfall API](https://scryfall.com/docs/api) (Magic) y [Riftcodex](https://riftcodex.com) (Riftbound). PDF en el navegador: [pdf-lib](https://pdf-lib.js.org). Magic: The Gathering es una marca de Wizards of the Coast; Riftbound y League of Legends son marcas de Riot Games. Este proyecto no está afiliado a ninguna de las dos.

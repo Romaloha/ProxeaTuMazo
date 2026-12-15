@@ -14,7 +14,7 @@ const PRESETS = {
 };
 
 const MALOS_SETS = ['sld', 'plst', 'tle', 'tmt', 'tmc', 'pio'];
-const CABECERAS = /^(commander|commanders|comandante|comandantes|deck|mazo|main|mainboard|sideboard|maybeboard|considering|companion|compañero|tokens?)\s*:?\s*(\(\d+\))?$/i;
+const CABECERAS = /^(commander|commanders|comandante|comandantes|deck|mazo|main|mainboard|sideboard|maybeboard|considering|companion|compañero|tokens?|legends?|champions?|main ?deck|battlefields?|runes?|rune ?deck|leyendas?|campe[oó]n(es)?|runas|campos? de batalla)\s*:?\s*(\(\d+\))?$/i;
 
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -198,7 +198,7 @@ function ordenar(cands, e, quiereEs) {
 }
 
 /* ---------------- lectura de la lista ---------------- */
-function leerLista(texto) {
+function leerLista(texto, juego = 'mtg') {
   const mazos = [];
   let actual = null;
   const nuevo = nombre => { actual = { nombre, entradas: [] }; mazos.push(actual); };
@@ -215,6 +215,11 @@ function leerLista(texto) {
       let i = 0;
       const qty = /^\d+$/.test(p[0]) ? parseInt(p[i++], 10) : 1;
       e = { qty, nombre: p[i], prefSet: (p[i + 1] || '').toLowerCase() || null, prefNum: p[i + 2] || null, lang: (p[i + 3] || '').toLowerCase() || null };
+    } else if (juego === 'rb' && /^(?:\d+\s*x?\s+)?[a-z]{2,4}-\d{1,3}[a-z*]?(?:-\d+)?$/i.test(linea)) {
+      // código de Riftbound: «2 OGN-251» o «OGN-251-298»
+      const m = linea.match(/^(?:(\d+)\s*x?\s+)?([a-z]{2,4})-(\d{1,3})([a-z*]?)/i);
+      const num = m[3].padStart(3, '0') + m[4].toLowerCase();
+      e = { qty: m[1] ? parseInt(m[1], 10) : 1, nombre: `${m[2].toUpperCase()}-${num}`, prefSet: m[2].toLowerCase(), prefNum: num, lang: null, codigo: `${m[2]}-${num}`.toLowerCase() };
     } else {
       const m = linea.match(/^(?:(\d+)\s*x?\s+)?(.+?)(?:\s+\(([A-Za-z0-9]{2,6})\)(?:\s+(\S+))?)?(?:\s+\*[A-Za-z]+\*)*\s*$/);
       if (!m) continue;
@@ -230,6 +235,7 @@ function leerLista(texto) {
 
 /* ---------------- estado y búsqueda ---------------- */
 let MAZOS = [];
+const LISTAS = {};   // lo que había en la otra pestaña (Magic / Riftbound) al cambiar
 
 const limitar = (v, a, b) => Math.min(b, Math.max(a, Number.isFinite(v) ? v : a));
 
@@ -243,6 +249,7 @@ function opciones() {
     preset = { bleed, gap: limitar(parseFloat($('optGap').value), 0, gapMax), marks: $('optMarcas').value };
   }
   return {
+    juego: juego(),
     quiereEs: $('optIdioma').value === 'es',
     preset,
     reverso: $('optReverso').value,
@@ -269,15 +276,115 @@ function progreso(id, frac, texto) {
   box.querySelector('p').textContent = texto;
 }
 
-const NO_ENCONTRADA = 'No la encuentro en Scryfall';
+const NO_ENCONTRADA = 'No la encuentro';
+
+/* ---------------- Riftbound (Riftcodex) ---------------- */
+const juego = () => document.querySelector('input[name="juego"]:checked').value;   // mtg | rb
+const RB_API = 'https://api.riftcodex.com';
+const RB_PROMO = ['pr', 'opp', 'jdg'];
+// El servidor de imágenes de Riot no permite CORS (sin él no se pueden meter en el PDF),
+// así que las pedimos a través de wsrv.nl, un proxy de imágenes abierto que sí lo permite.
+const rbImg = (url, ancho) => 'https://wsrv.nl/?url=' + encodeURIComponent(url.replace(/\?.*$/, '')) +
+  (ancho ? `&w=${ancho}` : '&output=jpg&q=95');
+const nombreBaseRb = n => n.replace(/(\s*\([^)]*\))+\s*$/, '');
+// «Jinx, Loose Cannon», «Jinx - Loose Cannon» y «jinx loose cannon» dan la misma clave
+const claveRb = s => norm(s).replace(/[^a-z0-9]+/g, ' ').trim();
+
+function aCartaRb(x) {
+  const md = x.metadata || {};
+  const rid = (x.riftbound_id || '').toLowerCase();
+  const base = nombreBaseRb(x.name);
+  const paren = ((x.name.match(/\(([^)]*)\)\s*$/) || [])[1] || '').toLowerCase();
+  return {
+    rb: true, id: x.id, name: x.name, base, clave: claveRb(base), rid,
+    set: (x.set?.set_id || '').toLowerCase(), set_name: x.set?.label || '',
+    collector_number: rid.split('-')[1] || String(x.collector_number),
+    lang: 'en', released_at: '', image_status: 'highres_scan',
+    variante: md.signature ? 'firma' : md.overnumbered ? 'sobrenumerada' : md.alternate_art ? 'arte alternativo'
+      : paren === 'metal' ? 'metálica' : paren === 'starter' ? 'mazo de inicio' : paren,
+    horizontal: x.orientation === 'landscape',
+    image_uris: { normal: rbImg(x.media.image_url, 320), png: rbImg(x.media.image_url) },
+  };
+}
+
+let RB_CATALOGO = null;
+async function catalogoRb(avance) {
+  if (RB_CATALOGO) return RB_CATALOGO;
+  const porId = new Map();
+  for (let p = 1; ; p++) {
+    const r = await fetch(`${RB_API}/cards?size=100&page=${p}&sort=collector_number`);
+    if (!r.ok) throw new Error(`Riftcodex respondió ${r.status}. Prueba otra vez en un rato.`);
+    const j = await r.json();
+    for (const x of j.items) if (x.media?.image_url) porId.set(x.id, x);
+    avance(p, j.pages);
+    if (p >= j.pages) break;
+  }
+  return (RB_CATALOGO = [...porId.values()].map(aCartaRb));
+}
+
+function puntosRb(c, e) {
+  let s = 0;
+  if (e.codigo && c.rid.split('-').slice(0, 2).join('-') === e.codigo) s += 100;   // la que pidió con código
+  if (e.prefSet && c.set === e.prefSet) s += 50;
+  if (e.prefNum && c.collector_number === String(e.prefNum).toLowerCase().padStart(3, '0')) s += 5;
+  if (RB_PROMO.includes(c.set)) s -= 30;
+  if (c.variante === 'mazo de inicio') s -= 5;
+  else if (c.variante === 'arte alternativo') s -= 20;
+  else if (c.variante) s -= 25;   // firma, sobrenumerada, metálica…
+  return s;
+}
+
+async function buscarRiftbound(entradas) {
+  const cat = await catalogoRb((p, n) => progreso('progreso', 0.9 * p / n, `Descargando el catálogo de Riftbound (${p}/${n})…`));
+  const grupos = new Map();
+  for (const c of cat) {
+    if (!grupos.has(c.clave)) grupos.set(c.clave, []);
+    grupos.get(c.clave).push(c);
+  }
+  const claves = [...grupos.keys()];
+  for (const e of entradas) {
+    let grupo = null;
+    if (e.codigo) {
+      const c = cat.find(x => x.rid.split('-').slice(0, 2).join('-') === e.codigo);
+      if (c) { grupo = grupos.get(c.clave); e.nombre = c.base; }
+    }
+    if (!grupo) {
+      const k = claveRb(e.nombre);
+      grupo = grupos.get(k);
+      if (!grupo && k) {   // solo el título («Loose Cannon») o solo el principio del nombre
+        const parecidas = claves.filter(x => x.endsWith(' ' + k) || x.startsWith(k + ' '));
+        if (parecidas.length === 1) grupo = grupos.get(parecidas[0]);
+      }
+    }
+    if (!grupo) { e.error = NO_ENCONTRADA; continue; }
+    e.cands = grupo
+      .map((c, i) => ({ c, s: puntosRb(c, e), i }))
+      .sort((a, b) => b.s - a.s || a.i - b.i)
+      .map(x => x.c);
+    e.elegida = 0;
+    e.todas = true;
+  }
+}
 
 async function buscar() {
   const opt = opciones();
-  MAZOS = leerLista($('lista').value);
+  MAZOS = leerLista($('lista').value, opt.juego);
   const entradas = MAZOS.flatMap(m => m.entradas);
   if (!entradas.length) { alert('Pega primero una lista de cartas.'); return; }
   $('btnBuscar').disabled = true;
   $('resultado').hidden = true; $('pdf').hidden = true; $('descarga').textContent = '';
+  if (opt.juego === 'rb') {
+    try {
+      await buscarRiftbound(entradas);
+      progreso('progreso', 1, `Listo: ${entradas.length} líneas procesadas.`);
+      pintar();
+    } catch (err) {
+      progreso('progreso', 0, 'Error: ' + err.message);
+    } finally {
+      $('btnBuscar').disabled = false;
+    }
+    return;
+  }
   let fase = '';
   alFrenar = () => progreso('progreso', 0.5, `${fase} Scryfall nos ha pedido ir más despacio: espero 30 segundos y sigo…`);
   try {
@@ -349,6 +456,8 @@ async function buscar() {
 const elegida = e => e.cands[e.elegida];
 
 function etiqueta(c) {
+  if (c.rb) return `${c.set.toUpperCase()} #${c.collector_number} · ${c.set_name}` +
+    (c.variante ? ' · ' + c.variante : '') + (c.horizontal ? ' · horizontal (se gira)' : '');
   const extra = [];
   if (c.image_status !== 'highres_scan') extra.push('baja resolución');
   if (c.border_color === 'borderless') extra.push('sin borde');
@@ -457,8 +566,10 @@ function abrirGaleria(e, refrescar) {
 function pintarGaleria() {
   const e = galEntrada;
   $('galTitulo').textContent = `${e.nombre} · ${e.cands.length} versiones`;
-  $('galNota').textContent = e.todas
-    ? 'Se muestran todas las versiones en papel. Las de texto naranja están en baja resolución y saldrán algo borrosas.'
+  $('galNota').textContent = e.cands[0]?.rb
+    ? 'Todas las versiones de Riftbound: normal, promos, arte alternativo, firma y sobrenumeradas. Todas en inglés.'
+    : e.todas
+    ?'Se muestran todas las versiones en papel. Las de texto naranja están en baja resolución y saldrán algo borrosas.'
     : 'Versiones en alta resolución en español o inglés. Pulsa el botón de abajo para ver también otros idiomas y las de baja resolución.';
   const rej = $('galRejilla');
   rej.innerHTML = '';
@@ -604,8 +715,16 @@ function cargarImagen(url) {
 
 // girar180: para el volteo por el borde corto, la trasera va cabeza abajo respecto a la hoja
 async function jpegConSangrado(url, bleedMm, girar180 = false) {
-  const im = await cargarImagen(url);
-  const w = im.naturalWidth, h = im.naturalHeight;
+  let im = await cargarImagen(url);
+  let w = im.naturalWidth, h = im.naturalHeight;
+  if (w > h) {   // carta horizontal (campos de batalla de Riftbound, batallas de Magic): se gira 90°
+    const r = document.createElement('canvas');
+    r.width = h; r.height = w;
+    const rg = r.getContext('2d');
+    rg.translate(h, 0); rg.rotate(Math.PI / 2);
+    rg.drawImage(im, 0, 0);
+    im = r; [w, h] = [h, w];
+  }
   const b = Math.round(bleedMm * w / CARD_W);
   const cv = document.createElement('canvas');
   cv.width = w + 2 * b; cv.height = h + 2 * b;
@@ -821,7 +940,22 @@ $('galCerrar').addEventListener('click', () => $('galeria').close());
 $('galMas').addEventListener('click', masVersiones);
 $('optReversoImg').addEventListener('change', ev => cargarReversoPropio(ev.target.files[0]));
 
+const PH_MTG = $('lista').placeholder;
+const PH_RB = '# Mi mazo de Riftbound\n1 Jinx, Loose Cannon\n1 Jinx - Rebel\n3 Get Excited!\n1 OGN-251\n6 Fury Rune';
+
 function alCambiarOpciones() {
+  const rb = juego() === 'rb';
+  $('idiomaLbl').hidden = rb;
+  $('dobleCaraLbl').hidden = rb;   // Riftbound no tiene cartas de doble cara
+  $('ayudaRb').hidden = !rb;
+  $('ayudaMtg').hidden = rb;
+  $('lista').placeholder = rb ? PH_RB : PH_MTG;
+  $('subtitulo').textContent = rb
+    ? 'Pega tu lista de Riftbound y te preparo un PDF listo para imprimir: A4, 9 cartas por hoja y en alta resolución. Las cartas salen en inglés: Riftbound no se publica en español.'
+    : 'Pega tu lista de Magic (en español o en inglés) y te preparo un PDF listo para imprimir: A4, 9 cartas por hoja y en alta resolución.';
+  document.title = rb ? 'Crea tu proxy · Riftbound' : 'Crea tu proxy · Magic';
+  const hash = rb ? '#riftbound' : '';
+  if (location.hash !== hash) history.replaceState(null, '', location.pathname + location.search + hash);
   $('personal').hidden = $('optPreset').value !== 'personal';
   const rev = $('optReverso').value;
   $('reversoPropio').hidden = rev !== 'imagen';
@@ -834,4 +968,17 @@ function alCambiarOpciones() {
 for (const id of ['optPreset', 'optReverso', 'optDobleCara', 'optVolteo', 'optHojaNueva', 'optBleed', 'optGap', 'optMarcas']) {
   $(id).addEventListener('change', alCambiarOpciones);
 }
+document.querySelectorAll('input[name="juego"]').forEach(r => r.addEventListener('change', () => {
+  // cada pestaña tiene su propia lista y sus resultados
+  const otro = juego() === 'rb' ? 'mtg' : 'rb';
+  LISTAS[otro] = { texto: $('lista').value, mazos: MAZOS, visible: !$('resultado').hidden };
+  const guardada = LISTAS[juego()] || { texto: '', mazos: [], visible: false };
+  $('lista').value = guardada.texto;
+  MAZOS = guardada.mazos;
+  $('progreso').hidden = true; $('descarga').textContent = '';
+  if (guardada.visible) pintar(); else { $('resultado').hidden = true; $('pdf').hidden = true; }
+  alCambiarOpciones();
+}));
+if (/riftbound/i.test(location.hash)) document.querySelector('input[name="juego"][value="rb"]').checked = true;
+alCambiarOpciones();
 alCambiarOpciones();
