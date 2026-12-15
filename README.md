@@ -108,4 +108,6 @@ Las imágenes descargadas se guardan en `cli/cache/`, que git no sube.
 
 Reversos de arte: obras en dominio público descargadas de [Wikimedia Commons](https://commons.wikimedia.org). Cada una, con su autor, año y enlace a la fuente, está en `docs/reversos/catalogo.json` y se muestra en la web al elegirla. Para añadir más, edita la lista `OBRAS` de `cli/descargar_reversos.py` (el script comprueba la licencia de cada archivo antes de descargarlo) y ejecuta `py cli/descargar_reversos.py`.
 
+Diseños propios de reverso (generados para el proyecto): guarda las imágenes en `reversos_nuevos/` como `back_01.png`, `back_02.png`… y ejecuta `py cli/importar_reversos.py`. Las recorta a 63 × 88 mm, crea la miniatura y las añade al principio de la galería con el título de la lista `TITULOS` del script. Con estos diseños el marco dorado se desactiva solo, porque ya traen el suyo. El reverso «Proxy · Playtest Copy» es una imagen de la comunidad proxy, de autor desconocido: solo para uso personal.
+
 Datos e imágenes de cartas: [Scryfall API](https://scryfall.com/docs/api). PDF en el navegador: [pdf-lib](https://pdf-lib.js.org). Magic: The Gathering es una marca de Wizards of the Coast; este proyecto no está afiliado a Wizards.

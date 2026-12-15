@@ -1,7 +1,175 @@
 [
   {
+    "id": "propio-00",
+    "titulo": "Proxy · Playtest Copy",
+    "autor": "Reverso de la comunidad proxy (autor desconocido)",
+    "anio": "2026",
+    "licencia": "Solo para uso personal",
+    "fuente": ""
+  },
+  {
+    "id": "propio-01",
+    "titulo": "El Anillo",
+    "autor": "Diseño original de Crea tu proxy",
+    "anio": "2026",
+    "licencia": "Diseño original · Tierra Media",
+    "fuente": ""
+  },
+  {
+    "id": "propio-02",
+    "titulo": "El Árbol Blanco",
+    "autor": "Diseño original de Crea tu proxy",
+    "anio": "2026",
+    "licencia": "Diseño original · Tierra Media",
+    "fuente": ""
+  },
+  {
+    "id": "propio-03",
+    "titulo": "Broche élfico",
+    "autor": "Diseño original de Crea tu proxy",
+    "anio": "2026",
+    "licencia": "Diseño original · Tierra Media",
+    "fuente": ""
+  },
+  {
+    "id": "propio-04",
+    "titulo": "La puerta de la montaña",
+    "autor": "Diseño original de Crea tu proxy",
+    "anio": "2026",
+    "licencia": "Diseño original · Tierra Media",
+    "fuente": ""
+  },
+  {
+    "id": "propio-05",
+    "titulo": "La puerta redonda",
+    "autor": "Diseño original de Crea tu proxy",
+    "anio": "2026",
+    "licencia": "Diseño original · Tierra Media",
+    "fuente": ""
+  },
+  {
+    "id": "propio-06",
+    "titulo": "Dragón y su tesoro",
+    "autor": "Diseño original de Crea tu proxy",
+    "anio": "2026",
+    "licencia": "Diseño original · Fantasía",
+    "fuente": ""
+  },
+  {
+    "id": "propio-07",
+    "titulo": "Círculo arcano",
+    "autor": "Diseño original de Crea tu proxy",
+    "anio": "2026",
+    "licencia": "Diseño original · Magia",
+    "fuente": ""
+  },
+  {
+    "id": "propio-08",
+    "titulo": "Astrolabio celeste",
+    "autor": "Diseño original de Crea tu proxy",
+    "anio": "2026",
+    "licencia": "Diseño original · Cielo",
+    "fuente": ""
+  },
+  {
+    "id": "propio-09",
+    "titulo": "Lirios art nouveau",
+    "autor": "Diseño original de Crea tu proxy",
+    "anio": "2026",
+    "licencia": "Diseño original · Art nouveau",
+    "fuente": ""
+  },
+  {
+    "id": "propio-10",
+    "titulo": "Yggdrasil",
+    "autor": "Diseño original de Crea tu proxy",
+    "anio": "2026",
+    "licencia": "Diseño original · Nórdico",
+    "fuente": ""
+  },
+  {
+    "id": "propio-11",
+    "titulo": "Olas y grulla",
+    "autor": "Diseño original de Crea tu proxy",
+    "anio": "2026",
+    "licencia": "Diseño original · Japón",
+    "fuente": ""
+  },
+  {
+    "id": "propio-12",
+    "titulo": "Engranajes steampunk",
+    "autor": "Diseño original de Crea tu proxy",
+    "anio": "2026",
+    "licencia": "Diseño original · Steampunk",
+    "fuente": ""
+  },
+  {
+    "id": "propio-13",
+    "titulo": "Kraken y ancla",
+    "autor": "Diseño original de Crea tu proxy",
+    "anio": "2026",
+    "licencia": "Diseño original · Mar",
+    "fuente": ""
+  },
+  {
+    "id": "propio-14",
+    "titulo": "Rosetón gótico",
+    "autor": "Diseño original de Crea tu proxy",
+    "anio": "2026",
+    "licencia": "Diseño original · Gótico",
+    "fuente": ""
+  },
+  {
+    "id": "propio-15",
+    "titulo": "Ciervo del bosque",
+    "autor": "Diseño original de Crea tu proxy",
+    "anio": "2026",
+    "licencia": "Diseño original · Bosque",
+    "fuente": ""
+  },
+  {
+    "id": "propio-16",
+    "titulo": "Templo del sol",
+    "autor": "Diseño original de Crea tu proxy",
+    "anio": "2026",
+    "licencia": "Diseño original · Desierto",
+    "fuente": ""
+  },
+  {
     "id": "propio-21",
     "titulo": "Dragón del sello arcano",
+    "autor": "Diseño original de Crea tu proxy",
+    "anio": "2026",
+    "licencia": "Diseño original · Fantasía",
+    "fuente": ""
+  },
+  {
+    "id": "propio-22",
+    "titulo": "El Anillo (versión 2)",
+    "autor": "Diseño original de Crea tu proxy",
+    "anio": "2026",
+    "licencia": "Diseño original · Tierra Media",
+    "fuente": ""
+  },
+  {
+    "id": "propio-23",
+    "titulo": "El Árbol Blanco (versión 2)",
+    "autor": "Diseño original de Crea tu proxy",
+    "anio": "2026",
+    "licencia": "Diseño original · Tierra Media",
+    "fuente": ""
+  },
+  {
+    "id": "propio-24",
+    "titulo": "La puerta redonda (versión 2)",
+    "autor": "Diseño original de Crea tu proxy",
+    "anio": "2026",
+    "licencia": "Diseño original · Tierra Media",
+    "fuente": ""
+  },
+  {
+    "id": "propio-25",
+    "titulo": "Dragón y su tesoro (versión 2)",
     "autor": "Diseño original de Crea tu proxy",
     "anio": "2026",
     "licencia": "Diseño original · Fantasía",

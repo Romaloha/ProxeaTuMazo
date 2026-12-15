@@ -555,6 +555,8 @@ async function cargarCatalogo() {
 
 function elegirArte(obra) {
   REVERSO_ARTE = obra;
+  // los diseños propios ya traen su marco; el arte clásico queda mejor con él
+  $('optMarcoArte').checked = !obra.id.startsWith('propio-');
   [...$('revRejilla').children].forEach((b, i) => b.classList.toggle('sel', CATALOGO[i] === obra));
   const c = $('revCredito');
   c.textContent = `«${obra.titulo}», ${obra.autor} (${obra.anio}). ${obra.licencia}.`;

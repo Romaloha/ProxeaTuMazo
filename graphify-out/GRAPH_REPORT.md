@@ -1,7 +1,7 @@
 # Graph Report - Crea_tu_proxy  (2026-12-15)
 
 ## Corpus Check
-- 8 files · ~11,184 words
+- 8 files · ~11,893 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `30f5ba71`
+- Built from commit: `95e8f516`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

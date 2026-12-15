@@ -23,6 +23,7 @@ W, H = 800, 1117
 TW, TH = 240, 335
 
 TITULOS = {
+    0: ("Proxy · Playtest Copy", "Proxy"),
     1: ("El Anillo", "Tierra Media"),
     2: ("El Árbol Blanco", "Tierra Media"),
     3: ("Broche élfico", "Tierra Media"),
@@ -44,6 +45,10 @@ TITULOS = {
     19: ("Palacio de hielo", "Hielo"),
     20: ("Mandala sagrado", "Geometría"),
     21: ("Dragón del sello arcano", "Fantasía"),
+    22: ("El Anillo (versión 2)", "Tierra Media"),
+    23: ("El Árbol Blanco (versión 2)", "Tierra Media"),
+    24: ("La puerta redonda (versión 2)", "Tierra Media"),
+    25: ("Dragón y su tesoro (versión 2)", "Fantasía"),
 }
 
 
@@ -74,8 +79,9 @@ def main():
             print(f"AVISO {p.name}: solo {im.height} px de alto; puede verse borrosa impresa")
         recortar(im, W, H).save(DEST / f"{id_}.jpg", "JPEG", quality=88, optimize=True, progressive=True)
         recortar(im, TW, TH).save(DEST / f"{id_}_mini.jpg", "JPEG", quality=80, optimize=True)
-        entrada = {"id": id_, "titulo": titulo, "autor": "Diseño original de Crea tu proxy", "anio": "2026",
-                   "licencia": f"Diseño original · {tema}", "fuente": ""}
+        autor = "Reverso de la comunidad proxy (autor desconocido)" if n == 0 else "Diseño original de Crea tu proxy"
+        entrada = {"id": id_, "titulo": titulo, "autor": autor, "anio": "2026",
+                   "licencia": "Solo para uso personal" if n == 0 else f"Diseño original · {tema}", "fuente": ""}
         catalogo = [o for o in catalogo if o["id"] != id_]
         catalogo.append(entrada)
         print(f"ok {p.name} -> {id_} ({titulo})")
